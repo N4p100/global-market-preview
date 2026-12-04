@@ -48,6 +48,10 @@
       {
         "link": "sell.html",
         "label": "ავტომობილის გაყიდვა"
+      },
+      {
+        "link": "https://finder-production-48b14990.up.railway.app/assistant",
+        "label": "მანქანის ძებნა"
       }
     ],
     "auction_title": "აუქციონი",
@@ -132,6 +136,10 @@
       {
         "link": "auction/index.html",
         "label": "მიმდინარე ლოტები"
+      },
+      {
+        "link": "https://finder-production-48b14990.up.railway.app/assistant",
+        "label": "მანქანის ძებნა"
       }
     ],
     "company_title": "კომპანია",

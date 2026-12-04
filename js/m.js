@@ -8,7 +8,7 @@
   var MARK = (document.querySelector(".logo svg path:last-child") || {}).getAttribute ? document.querySelector(".logo svg path:last-child").getAttribute("d") : "";
   var ic = function (d) { return '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg>"; };
   /* One family, one tab bar (26 Nov): Main (import) · Market · Agent · Auction · Menu, the same on every page. */
-  var SEC = /\/glob\//.test(path) ? "import" : /\/auction\//.test(path) ? "auction" : "market";
+  var SEC = /\/glob\//.test(path) ? "import" : /\/auction\//.test(path) ? "auction" : /\/assistant\.html$/.test(path) ? "agent" : "market";
   var tabs = [
     { href: base + "glob/index.html", label: "მთავარი", on: SEC === "import", icon: ic('<path d="M3 17.5c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M5 14.5 4 9.5h16l-1 5"/><path d="M8 9.5V6h8v3.5"/>') },
     { href: base + "index.html", label: "მარკეტი", on: SEC === "market", icon: ic('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>') },
@@ -18,13 +18,15 @@
   ];
   var bar = document.createElement("nav"); bar.className = "tabbar"; bar.setAttribute("aria-label", "მთავარი ნავიგაცია");
   bar.innerHTML = tabs.map(function (t) {
-    if (t.agent) return '<button type="button" class="tab-agent" aria-label="Global ასისტენტი"><span class="tab-disc"><svg class="mk" viewBox="806.4 445.5 429.3 189" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + MARK + '"/></svg></span>' + t.label + "</button>";
+    if (t.agent) return '<button type="button" class="tab-agent" aria-label="Global ასისტენტი"><span class="tab-disc"><svg class="mk mk-lock" viewBox="0 0 100 100" aria-hidden="true"><path class="lk-br" d="M17 39V28H28M83 39V28H72M17 61V72H28M83 61V72H72" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(49 50.5) scale(.1351) translate(-1021 -540)"><path fill="currentColor" fill-rule="evenodd" d="' + MARK + '"/></g></svg></span>' + t.label + "</button>";
     if (t.menu) return '<button type="button" class="tab-menu" aria-controls="menu">' + t.icon + t.label + "</button>";
     return '<a href="' + t.href + '"' + (t.on ? ' aria-current="page"' : "") + ">" + t.icon + t.label + "</a>";
   }).join("");
   document.body.appendChild(bar);
   document.documentElement.classList.add("has-tabbar");
-  bar.querySelector(".tab-agent").addEventListener("click", function () { if (window.GMA) window.GMA.open(); });
+  var onAgentPage = /\/assistant\.html$/.test(path);
+  if (onAgentPage) bar.querySelector(".tab-agent").setAttribute("aria-current", "page");
+  bar.querySelector(".tab-agent").addEventListener("click", function () { if (onAgentPage) return; if (window.GMA) window.GMA.open(); else location.href = base + "assistant.html"; });
   bar.querySelector(".tab-menu").addEventListener("click", function () { openSheet(); });
 
   /* The phone menu: a short list in a sheet (premium pattern), Market and Auction open in place. */
@@ -33,7 +35,7 @@
   var on = function (h) { return here.slice(-h.length) === h ? ' class="on"' : ""; };
   var url = function (h) { return /^(https?:|tel:|mailto:|#)/.test(h) ? h : base + h; };
   var groups = [
-    { href: "https://finder-production-48b14990.up.railway.app/assistant", label: "მანქანის ძებნა" },
+    { href: "assistant.html", label: "მანქანის ძებნა" },
     { label: "იმპორტი ამერიკიდან", links: [["glob/index.html", "მთავარი"], ["glob/transport.html", "ტრანსპორტირების კალკულატორი"], ["glob/customs.html", "განბაჟების კალკულატორი"], ["glob/tracking.html", "კონტეინერის ძიება"], ["glob/documents.html", "საბუთის შემოწმება"], ["https://aiexpert.glob.ge/", "AI ექსპერტი"]] },
     { label: "მარკეტი", links: [["index.html", "მარკეტის მთავარი"], ["cars.html", "ყველა ავტომობილი"], ["cars.html?loc=transit", "გზაში საქართველოსკენ"], ["cars.html?loc=restore", "აღსადგენი"], ["sold.html", "გაყიდული"], ["leasing.html", "ლიზინგი"], ["sell.html", "ავტომობილის გაყიდვა"], ["favorites.html", "რჩეულები"]] },
     { label: "აუქციონი", links: [["auction/index.html", "მიმდინარე ლოტები"], ["auction/rules.html", "წესები"]] },

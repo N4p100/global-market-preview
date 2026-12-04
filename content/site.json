@@ -50,7 +50,7 @@
         "label": "ავტომობილის გაყიდვა"
       },
       {
-        "link": "https://finder-production-48b14990.up.railway.app/assistant",
+        "link": "assistant.html",
         "label": "მანქანის ძებნა"
       }
     ],
@@ -138,7 +138,7 @@
         "label": "მიმდინარე ლოტები"
       },
       {
-        "link": "https://finder-production-48b14990.up.railway.app/assistant",
+        "link": "assistant.html",
         "label": "მანქანის ძებნა"
       }
     ],

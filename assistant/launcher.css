@@ -14,8 +14,9 @@
 
 /* The face: the car mark on gloss, with a glint passing over it every few seconds */
 .gma-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; display: grid; place-items: center; transition: opacity .25s, transform .45s var(--ease); }
-.gma-mark { position: relative; display: block; width: 32px; height: auto; color: #fff; transform: translateX(-2px); transition: transform .5s var(--ease); }
-.gma-btn:hover .gma-mark { transform: translateX(1px); }
+.gma-mark { position: relative; display: block; width: 48px; height: 48px; color: #fff; transition: transform .5s var(--ease); }
+.gma-mark .lk-br { stroke: #e3192f; }
+.gma-btn:hover .gma-mark { transform: scale(1.06); }
 .gma-sweep { position: absolute; inset: -10%; background: linear-gradient(108deg, transparent 40%, rgba(255, 255, 255, .28) 50%, transparent 60%); transform: translateX(-120%); animation: gma-glint 7s cubic-bezier(.4, 0, .2, 1) 3s infinite; pointer-events: none; mix-blend-mode: soft-light; }
 .gma-x { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; opacity: 0; transform: rotate(-90deg) scale(.6); transition: opacity .25s, transform .45s var(--ease); }
 .gma-x svg { width: 20px; height: 20px; }
@@ -44,7 +45,13 @@
 .gma-grab { position: absolute; top: 7px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: var(--line); }
 .gma-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
 .gma-brand b { font-size: 15px; font-weight: 600; letter-spacing: -.005em; }
-.gma-brand-mark { display: block; width: 26px; height: auto; color: var(--ink); }
+.gma-brand-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--red, #d4102b); color: #fff; flex: none; }
+.gma-brand-icon svg { display: block; width: 32px; height: 32px; }
+.gma-brand-icon .lk-br { stroke: #fff; }
+.gma-acts { display: inline-flex; align-items: center; gap: 4px; }
+.gma-expand { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px 0 12px; border-radius: 20px; color: var(--ink); font-size: 13.5px; font-weight: 500; text-decoration: none; transition: background .2s var(--ease); }
+.gma-expand:hover { background: var(--sf); }
+.gma-expand svg { width: 18px; height: 18px; }
 .gma-close { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--sf); color: var(--ink); cursor: pointer; }
 .gma-close svg { width: 20px; height: 20px; }
 
@@ -55,8 +62,13 @@
 .gma-wait-mark { display: block; width: 64px; height: auto; color: var(--red); animation: gma-drive 1.4s var(--ease) infinite; }
 .gma-panel.is-ready .gma-wait { opacity: 0; transition: opacity .3s; }
 
+/* One close button: the panel's own. The corner disc steps aside while the panel is open, on every screen. */
+.gma[data-state="open"] { opacity: 0; pointer-events: none; }
+
 /* Phone: a sheet from the bottom edge, nearly full height */
 @media (max-width: 699px) {
+  .gma-expand span { display: none; }
+  .gma-expand { width: 44px; padding: 0; justify-content: center; }
   .gma-panel { left: 0; right: 0; bottom: 0; top: max(10px, env(safe-area-inset-top)); border-radius: 20px 20px 0 0; box-shadow: 0 -20px 60px rgba(0, 0, 0, .22); }
   .gma[data-state="open"] { opacity: 0; pointer-events: none; }
   html.gma-lock, html.gma-lock body { overflow: hidden; }
@@ -64,7 +76,7 @@
 /* Desktop: a floating panel above the disc */
 @media (min-width: 700px) {
   .gma { right: 28px; bottom: 28px; }
-  .gma-panel { right: 28px; bottom: 92px; width: 420px; height: min(760px, calc(100vh - 136px)); border-radius: 22px; box-shadow: 0 0 0 1px var(--line), 0 40px 80px -30px rgba(14, 14, 16, .5); }
+  .gma-panel { right: 24px; bottom: 24px; width: 460px; height: min(860px, calc(100vh - 48px)); border-radius: 22px; box-shadow: 0 0 0 1px var(--line), 0 40px 80px -30px rgba(14, 14, 16, .5); }
   .gma-grab { display: none; }
   .gma-scrim { background: rgba(14, 14, 16, .12); }
 }

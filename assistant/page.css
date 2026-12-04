@@ -1,0 +1,15 @@
+/* Global assistant as a page of the site (5 Dec 2026): the site's own header on top, the agent filling the rest
+   of the screen, the phone tab bar under it. The page never scrolls; the agent scrolls inside. */
+.page-agent { overflow: hidden; }
+.page-agent .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.agent-page { position: fixed; left: 0; right: 0; top: var(--head); bottom: 0; background: var(--bg); border-top: 1px solid var(--line); }
+.agent-stage { position: absolute; inset: 0; }
+.agent-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); opacity: 0; transition: opacity .35s var(--ease, ease); }
+.agent-page.is-ready .agent-frame { opacity: 1; }
+.agent-wait { position: absolute; inset: 0; display: grid; place-content: center; color: var(--mute); font-size: 15px; }
+.agent-page.is-ready .agent-wait { display: none; }
+.agent-wait a { color: var(--red); }
+@media (max-width: 760px) {
+  .has-tabbar .agent-page { bottom: calc(var(--tab) + env(safe-area-inset-bottom)); }
+  .has-tabbar .page-agent { padding-bottom: 0; }
+}

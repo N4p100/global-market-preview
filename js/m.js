@@ -33,6 +33,7 @@
   var on = function (h) { return here.slice(-h.length) === h ? ' class="on"' : ""; };
   var url = function (h) { return /^(https?:|tel:|mailto:|#)/.test(h) ? h : base + h; };
   var groups = [
+    { href: "https://finder-production-48b14990.up.railway.app/assistant", label: "მანქანის ძებნა" },
     { label: "იმპორტი ამერიკიდან", links: [["glob/index.html", "მთავარი"], ["glob/transport.html", "ტრანსპორტირების კალკულატორი"], ["glob/customs.html", "განბაჟების კალკულატორი"], ["glob/tracking.html", "კონტეინერის ძიება"], ["glob/documents.html", "საბუთის შემოწმება"], ["https://aiexpert.glob.ge/", "AI ექსპერტი"]] },
     { label: "მარკეტი", links: [["index.html", "მარკეტის მთავარი"], ["cars.html", "ყველა ავტომობილი"], ["cars.html?loc=transit", "გზაში საქართველოსკენ"], ["cars.html?loc=restore", "აღსადგენი"], ["sold.html", "გაყიდული"], ["leasing.html", "ლიზინგი"], ["sell.html", "ავტომობილის გაყიდვა"], ["favorites.html", "რჩეულები"]] },
     { label: "აუქციონი", links: [["auction/index.html", "მიმდინარე ლოტები"], ["auction/rules.html", "წესები"]] },

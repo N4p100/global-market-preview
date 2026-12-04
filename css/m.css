@@ -94,9 +94,8 @@
   .tabbar [aria-current="page"] .ic { stroke-width: 1.9; }
   .tabbar .tab-agent .tab-disc { display: grid; place-items: center; width: 40px; height: 30px; border-radius: 15px; background: var(--ink); }
   .tabbar .tab-agent svg.mk { width: 26px; height: auto; color: var(--red); }
-  .tabbar .tab-agent svg.mk-lock { width: 34px; height: 34px; color: #fff; }
-  .tabbar .tab-agent .lk-br { stroke: var(--red); }
-  .tabbar .tab-agent .tab-disc { width: 44px; height: 32px; border-radius: 10px; }
+  .tabbar .tab-agent svg.mk-lock { width: 34px; height: 34px; }
+  .tabbar .tab-agent .tab-disc { width: 34px; height: 34px; border-radius: 10px; overflow: hidden; background: var(--red); }
   .tabbar .tab-agent { color: var(--ink); }
   /* With the tab bar, the agent lives in its centre: no floating launcher. */
   .has-tabbar .gma { display: none; }
@@ -108,7 +107,6 @@
   /* Agent tab: the red disc carries the white mark */
   .tabbar .tab-agent .tab-disc { background: var(--red); }
   .tabbar .tab-agent svg.mk { color: #fff; }
-  .tabbar .tab-agent .lk-br { stroke: #fff; }
   /* Car list: filters, count and sort in one row */
   .results__bar { display: grid !important; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-bottom: 14px; }
   .results__bar .fbtn { --h: 40px; padding: 0 14px; font-size: 14px; }

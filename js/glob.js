@@ -78,13 +78,13 @@
     function calc() {
       if (!D) return;
       var t = transport();
-      out.textContent = t ? fmt(t.price) + " $" : "—";
+      out.textContent = t ? fmt(t.price) + " $" : "";
       port.textContent = t && t.port ? "პორტი: " + t.port.replace("-", " · ") + " → " + DEST[dSel.value] : "";
       var lot = +String(fP.value).replace(/[^\d.]/g, "");
       var f = lot ? fee(fA.value, lot) : null;
-      fOut.textContent = f != null ? fmt(f) + " $" : "—";
-      fTot.textContent = f != null ? fmt(lot + f) + " $" : "—";
-      sum.textContent = f != null && t ? fmt(lot + f + t.price) + " $" : "—";
+      fOut.textContent = f != null ? fmt(f) + " $" : "";
+      fTot.textContent = f != null ? fmt(lot + f) + " $" : "";
+      sum.textContent = f != null && t ? fmt(lot + f + t.price) + " $" : "";
     }
     aSel.addEventListener("change", function () { yards(); calc(); });
     [ySel, tSel, dSel, fA].forEach(function (el) { el.addEventListener("change", calc); });

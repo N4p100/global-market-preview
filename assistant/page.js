@@ -32,7 +32,11 @@
       page.querySelector(".agent-wait").innerHTML = '<span>ასისტენტი ვერ ჩაიტვირთა. <a href="' + src() + '">გახსენით ცალკე</a></span>';
     }, 6000);
   });
-  // The site's light/dark switch reloads the agent in the same theme, keeping the search.
-  new MutationObserver(function () { load(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  // The header's menu and light/dark switch were never wired on this page (6 Dec 2026: the switch did nothing,
+  // so a dark site stayed dark here). The switch now repaints the agent in place: the conversation stays.
+  if (window.V8 && V8.initChrome) V8.initChrome();
+  new MutationObserver(function () {
+    if (frame.contentWindow) frame.contentWindow.postMessage({ type: "gma-theme", theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light" }, ORIGIN);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   load();
 })();

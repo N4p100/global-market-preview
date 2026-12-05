@@ -67,6 +67,13 @@
     return ORIGIN.replace(/\/$/, "") + "/assistant?" + q.toString();
   }
   var loadedFor = "";
+  // The site's light/dark switch repaints the open panel in place (6 Dec 2026), keeping the conversation.
+  new MutationObserver(function () {
+    if (!frame.contentWindow || !loadedFor) return;
+    var theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    frame.contentWindow.postMessage({ type: "gma-theme", theme: theme }, ORIGIN.replace(/\/$/, ""));
+    loadedFor = loadedFor.replace(/theme=(dark|light)/, "theme=" + theme);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   function warm(ctx) { var s = src(ctx); if (loadedFor === s) return; loadedFor = s; panel.classList.remove("is-ready"); frame.src = s; }
   // The agent says when it is up. If it does not, the test server is asking for its password, and an iPhone
   // never sends that password into a frame on another site. Then the agent opens as a whole page instead

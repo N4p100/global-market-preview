@@ -10,7 +10,7 @@
   var ka = (document.documentElement.lang || "ka").indexOf("ka") === 0;
   function src() {
     var here = new URLSearchParams(location.search);
-    var q = new URLSearchParams({ lang: ka ? "ka" : "en", theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light" });
+    var q = new URLSearchParams({ layout: "page", lang: ka ? "ka" : "en", theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light" });
     ["s", "v", "q", "budget", "year", "go"].forEach(function (k) { if (here.get(k)) q.set(k, here.get(k)); });
     return ORIGIN + "/assistant?" + q.toString();
   }

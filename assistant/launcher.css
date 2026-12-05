@@ -37,7 +37,7 @@
 .gma-scrim.is-open { opacity: 1; pointer-events: auto; }
 .gma-panel { position: fixed; z-index: 97; display: flex; flex-direction: column; background: var(--bg); overflow: hidden;
   clip-path: circle(0 at var(--gma-from, 100% 100%)); transition: clip-path .6s cubic-bezier(.65, 0, .35, 1), transform .35s var(--ease); }
-.gma-panel.is-open { clip-path: circle(150% at var(--gma-from, 100% 100%)); }
+.gma-panel.is-open { clip-path: circle(250% at var(--gma-from, 100% 100%)); }
 .gma-panel.is-dragging { transition: none; }
 .gma-panel[hidden] { display: none; }
 
@@ -142,3 +142,13 @@
 .gma-sweep { display: none; }
 .gma[data-state="open"] .gma-btn { background: #0e0e10; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 8px 20px -8px rgba(14, 14, 16, .55); }
 .gma-tease-disc { background: transparent; }
+
+/* A chat window, not a catalogue (Mate, 6 Dec 2026: the panel was "oversized" and "a shortened catalogue").
+   Desktop: a normal chat card above the button. Phone: a sheet that leaves the page visible at the top. */
+@media (min-width: 700px) {
+  .gma-panel { width: 400px; height: min(640px, calc(100vh - 48px)); border-radius: 18px; }
+  .gma-head { height: 54px; }
+}
+@media (max-width: 699px) {
+  .gma-panel { top: calc(max(10px, env(safe-area-inset-top)) + 9vh); }
+}

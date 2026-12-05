@@ -154,6 +154,12 @@
     ["s", "v"].forEach(function (k) { if (q.get(k)) keep.set(k, q.get(k)); });
     expandLink.href = BASE + "assistant.html" + (keep.toString() ? "?" + keep.toString() : "");
   });
+  // "All N cars" in the chat: the site's own big page opens with that search (catalogue + the same chat).
+  addEventListener("message", function (e) {
+    if (!e.data || e.data.type !== "gma-open-page" || ORIGIN.indexOf(e.origin) !== 0) return;
+    var code = String(e.data.s || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 4000);
+    location.href = BASE + "assistant.html" + (code ? "?s=" + code : "");
+  });
 
   // ── The pop-up (5 Dec 2026): a small card with ready searches for this part of the site and a line to type in.
   // Each opens the agent with the search already running. Once a session after a few seconds, once more deeper

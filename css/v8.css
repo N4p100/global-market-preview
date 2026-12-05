@@ -529,7 +529,7 @@ body.has-mbar .cmpbar { bottom: 88px; }
 }
 
 /* ---------- auction ---------- */
-.ahero { position: relative; height: 92svh; min-height: 620px; max-height: 1000px; color: #fff; overflow: hidden; background: #4a4b50; display: flex; align-items: flex-end; }
+.ahero { position: relative; height: 100svh; min-height: 620px; max-height: 1100px; color: #fff; overflow: hidden; background: #4a4b50; display: flex; align-items: flex-end; }
 .ahero > picture { position: absolute; inset: 0; }
 .ahero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; animation: kb 14s var(--ease) both; }
 @media (max-width: 860px) { .ahero img { object-position: 72% 50%; } }
@@ -776,8 +776,7 @@ html:not(.gm-editing) [data-c-hide] { display: none !important; }
 }
 @media (min-width: 861px) {
   .ahero { background: #141416; }
-  .ahero > picture { left: 16%; }
-  .ahero > picture img { object-position: 70% 50%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+  .ahero > picture img { object-position: 84% 50%; } /* full-bleed like the market hero: the car sits right of the text (5 Dec 2026) */
   .ahero .display { font-size: clamp(44px, 4.6vw, 70px); line-height: 1.02; }
   .ahero .lead { max-width: 44ch; }
 }

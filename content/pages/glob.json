@@ -4,87 +4,18 @@
     "description": "ავტომობილი ამერიკის აუქციონებიდან თქვენს კარამდე: შერჩევა, ყიდვა, ტრანსპორტირება, განბაჟება და საბუთები. 2017 წლიდან."
   },
   "photo": {
-    "src": "/assets/glob/hero-road.jpg",
-    "phone": "/assets/glob/hero-road-m.jpg"
+    "src": "/assets/glob/hero-kazbegi.jpg",
+    "phone": "/assets/glob/hero-kazbegi-m.jpg"
   },
   "title": "ავტომობილი *ამერიკიდან*",
   "text": "აუქციონიდან თქვენს კარამდე: შერჩევა, ყიდვა, ტრანსპორტირება, განბაჟება და საბუთები. 2017 წლიდან.",
   "button": "მოძებნე ავტომობილი",
   "button2_link": "glob/call.html",
   "button2": "მოითხოვე ზარი",
-  "button3_link": "glob/tracking.html",
-  "button3": "სად არის ჩემი ავტომობილი?",
-  "link": "glob/tracking.html",
-  "heading": "იმპორტი ხუთ ნაბიჯად",
+  "heading": "იმპორტი ოთხ ნაბიჯად",
   "text2": "ყველა ინსტრუმენტი იმ ნაბიჯთან, სადაც დაგჭირდებათ.",
-  "steps": [
-    {
-      "num": "01",
-      "title": "იპოვე",
-      "text": "AI აგენტი Copart-ის ლოტებიდან შეგირჩევთ ავტომობილს და გაჩვენებთ სრულ ფასს საქართველომდე.",
-      "tools": [
-        {
-          "label": "AI აგენტი"
-        }
-      ]
-    },
-    {
-      "num": "02",
-      "title": "შეამოწმე",
-      "text": "ყიდვამდე გაიგეთ ლოტის დაზიანებები, ფარული რისკები და საბუთის სტატუსი.",
-      "tools": [
-        {
-          "link": "https://aiexpert.glob.ge/",
-          "label": "AI ექსპერტი"
-        },
-        {
-          "link": "glob/documents.html",
-          "label": "საბუთის შემოწმება"
-        }
-      ]
-    },
-    {
-      "num": "03",
-      "title": "დაითვალე",
-      "text": "ტრანსპორტირების და განბაჟების ხარჯი წინასწარ, ავტომობილის ყიდვამდე.",
-      "tools": [
-        {
-          "link": "glob/transport.html",
-          "label": "ტრანსპორტირება"
-        },
-        {
-          "link": "glob/customs.html",
-          "label": "განბაჟება"
-        }
-      ]
-    },
-    {
-      "num": "04",
-      "title": "ვყიდულობთ და ვზიდავთ",
-      "text": "ვყიდულობთ აუქციონზე, ვაზღვევთ და კონტეინერით ვზიდავთ ფოთამდე.",
-      "tools": [
-        {
-          "link": "glob/tracking.html",
-          "label": "კონტეინერის ძიება"
-        }
-      ]
-    },
-    {
-      "num": "05",
-      "title": "ჩაიბარე",
-      "text": "ფოთში ავტომობილს დეტალურად ვასურათებთ. შეკეთება და ტექდათვალიერება Global Auto Service-ში.",
-      "tools": [
-        {
-          "link": "https://globservice.ge/",
-          "label": "Global Auto Service"
-        }
-      ]
-    }
-  ],
   "kicker": "ჩვენთან შეძენისას",
   "heading2": "ყველა პირობა ხელშეკრულებაში წერია",
-  "button4_link": "glob/call.html",
-  "button4": "მოითხოვე ზარი",
   "terms": [
     {
       "text": "ძრავის და გადაცემათა კოლოფის გარანტია"
@@ -105,6 +36,8 @@
       "text": "ნულოვანი გადასახადი ფოთის ტერმინალში"
     }
   ],
+  "button4_link": "glob/call.html",
+  "button4": "მოითხოვე ზარი",
   "photo2": {
     "src": "/assets/glob/terminal.jpg"
   },
@@ -246,7 +179,7 @@
   "button6_link": "tel:+995322424288",
   "button6": "032 2 42 42 88",
   "button7_link": "glob/contact.html",
-  "button7": "ყველა ოფისი რუკაზე",
+  "button7": "როგორ მოგვაგნოთ",
   "_layout": [
     {
       "id": "hero"

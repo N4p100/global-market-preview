@@ -77,9 +77,11 @@
   function place() {
     var lift = 0;
     document.querySelectorAll(".mbar, .cmpbar").forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && getComputedStyle(el).display !== "none" && r.top < innerHeight) lift = Math.max(lift, innerHeight - r.top); });
-    root.style.setProperty("--gma-lift", lift + "px");
+    var b = btn.getBoundingClientRect();
+    document.querySelectorAll(".gtools__row, .gbar").forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > innerHeight - 110 && r.right > b.left - 260) lift = Math.max(lift, innerHeight - r.top + 4); });
+    document.documentElement.style.setProperty("--gma-lift", lift + "px");
   }
-  place(); addEventListener("resize", place); setInterval(place, 1500);
+  place(); addEventListener("resize", place); addEventListener("scroll", place, { passive: true }); setInterval(place, 1500);
 
   // ── The hint: once a session, a few seconds after the page settles; gone on the first scroll.
   var ctxNow = null;
@@ -119,8 +121,9 @@
   // ── Open / close: a circle grows from the button into the panel, and folds back into it.
   var opener = null;
   function origin() { var r = btn.getBoundingClientRect(), p = panel.getBoundingClientRect(); return (r.left + r.width / 2 - p.left) + "px " + (r.top + r.height / 2 - p.top) + "px"; }
-  function open() {
-    var ctx = carContext();
+  function open(want) {
+    var ctx = want && typeof want.q === "string" ? want : carContext();
+    tease(false);
     if (frameDead) { fullPage(ctx); return; }
     warm(ctx);
     opener = document.activeElement; panel.hidden = false; root.classList.remove("has-hint");
@@ -147,6 +150,50 @@
     ["s", "v"].forEach(function (k) { if (q.get(k)) keep.set(k, q.get(k)); });
     expandLink.href = BASE + "assistant.html" + (keep.toString() ? "?" + keep.toString() : "");
   });
+
+  // ── The pop-up (5 Dec 2026): a small card with ready searches for this part of the site and a line to type in.
+  // Each opens the agent with the search already running. Once a session after a few seconds, once more deeper
+  // in the page; the cross keeps it away for the rest of the visit. Never on a car page or the agent's own page.
+  var sec = /\/glob\//.test(location.pathname) ? "import" : /\/auction\//.test(location.pathname) ? "auction" : "market";
+  var TZ = ka ? {
+    import: { t: "სრული ფასი საქართველომდე", p: "დაწერეთ, რა მანქანა გინდათ. აგენტი შეარჩევს ლოტებს და დაგითვლით ფასს ფოთამდე.", c: ["Toyota RAV4 2019, 15 000 $-მდე", "Lexus RX 2018-დან", "ჰიბრიდი 12 000 $-მდე"] },
+    auction: { t: "ვერ იპოვეთ ლოტებში?", p: "აგენტი მოძებნის Global Market-ში და ამერიკის აუქციონზე, სრული ფასით.", c: ["ჯიპი 15 000 $-მდე", "სედანი 8 000 $-მდე", "Toyota Camry 2020"] },
+    market: { t: "რა მანქანას ეძებთ?", p: "აგენტი მოძებნის Global Market-ში და ამერიკის აუქციონზე, სრული ფასით.", c: ["ავტომატიკა 10 000 $-მდე", "ჯიპი 20 000 $-მდე", "Toyota Prius 2016-დან"] },
+    ph: "მარკა, მოდელი, ბიუჯეტი", go: "ძებნა", x: "დახურვა", who: "Global აგენტი"
+  } : {
+    import: { t: "Full price to Georgia", p: "Say which car you want. The agent picks lots and counts the price to Poti.", c: ["Toyota RAV4 2019 under $15,000", "Lexus RX from 2018", "Hybrid under $12,000"] },
+    auction: { t: "Nothing in the lots?", p: "The agent searches Global Market and US auctions, with the full price.", c: ["SUV under $15,000", "Sedan under $8,000", "Toyota Camry 2020"] },
+    market: { t: "Which car are you looking for?", p: "The agent searches Global Market and US auctions, with the full price.", c: ["Automatic under $10,000", "SUV under $20,000", "Toyota Prius from 2016"] },
+    ph: "Make, model, budget", go: "Search", x: "Close", who: "Global agent"
+  };
+  var tz = TZ[sec], tbox = document.createElement("div");
+  tbox.className = "gma-tease"; tbox.hidden = true; tbox.setAttribute("role", "dialog"); tbox.setAttribute("aria-label", tz.t);
+  tbox.innerHTML = '<div class="gma-tease-top"><span class="gma-tease-who"><span class="gma-tease-disc">' + lockSvg("") + '</span>' + TZ.who + '</span><button type="button" class="gma-tease-x" aria-label="' + TZ.x + '">' + xSvg + '</button></div>' +
+    '<b class="gma-tease-t">' + tz.t + '</b><p class="gma-tease-p">' + tz.p + '</p>' +
+    '<div class="gma-tease-chips">' + tz.c.map(function (c) { return '<button type="button" data-q="' + c.replace(/"/g, "&quot;") + '">' + c + '</button>'; }).join("") + '</div>' +
+    '<form class="gma-tease-f"><input name="q" autocomplete="off" placeholder="' + TZ.ph + '" aria-label="' + tz.t + '"><button type="submit">' + TZ.go + '</button></form>';
+  document.body.appendChild(tbox);
+  var teaseOff = false; try { teaseOff = sessionStorage.getItem("gma-tease") === "off"; } catch (e) {}
+  var teaseShown = 0, teaseAt = 0;
+  function tease(on) {
+    if (on) {
+      if (teaseOff || teaseShown >= 2 || carContext() || /assistant\.html$/.test(location.pathname) || root.getAttribute("data-state") === "open" || document.documentElement.classList.contains("gma-lock")) return;
+      teaseShown += 1; teaseAt = scrollY; tbox.hidden = false; root.classList.add("has-tease");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { tbox.classList.add("is-on"); }); });
+    } else if (!tbox.hidden) {
+      tbox.classList.remove("is-on"); root.classList.remove("has-tease");
+      setTimeout(function () { if (!tbox.classList.contains("is-on")) tbox.hidden = true; }, reduce ? 0 : 320);
+    }
+  }
+  function ask(q) { q = (q || "").trim(); if (!q) return; teaseOff = true; try { sessionStorage.setItem("gma-tease", "off"); } catch (e) {} open({ q: q }); }
+  tbox.querySelector(".gma-tease-x").addEventListener("click", function () { teaseOff = true; try { sessionStorage.setItem("gma-tease", "off"); } catch (e) {} tease(false); });
+  tbox.querySelectorAll("[data-q]").forEach(function (b) { b.addEventListener("click", function () { ask(b.getAttribute("data-q")); }); });
+  tbox.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); ask(this.q.value); });
+  setTimeout(function () { tease(true); }, 7000);
+  addEventListener("scroll", function () {
+    if (!tbox.hidden && Math.abs(scrollY - teaseAt) > 700 && document.activeElement !== tbox.querySelector("input")) tease(false);
+    else if (tbox.hidden && teaseShown === 1 && scrollY > (document.documentElement.scrollHeight - innerHeight) * .55) tease(true);
+  }, { passive: true });
   window.GMA = { open: open, close: close };
   btn.addEventListener("click", function () { root.getAttribute("data-state") === "open" ? close() : open(); });
   hint.addEventListener("click", open);

@@ -75,7 +75,7 @@
 }
 /* Desktop: a floating panel above the disc */
 @media (min-width: 700px) {
-  .gma { right: 28px; bottom: 28px; }
+  .gma { right: 28px; bottom: calc(28px + var(--gma-lift, 0px)); }
   .gma-panel { right: 24px; bottom: 24px; width: 460px; height: min(860px, calc(100vh - 48px)); border-radius: 22px; box-shadow: 0 0 0 1px var(--line), 0 40px 80px -30px rgba(14, 14, 16, .5); }
   .gma-grab { display: none; }
   .gma-scrim { background: rgba(14, 14, 16, .12); }
@@ -94,3 +94,41 @@
 .gma-signin-btn { display: inline-flex; align-items: center; height: 44px; margin-top: 8px; padding: 0 20px; border-radius: 22px; background: var(--red); color: #fff; font-size: 15px; font-weight: 500; }
 .gma-panel.needs-signin .gma-signin { display: grid; }
 .gma-panel.needs-signin .gma-wait { display: none; }
+
+/* Desktop: the label stays next to the disc, so the agent is always findable (5 Dec 2026) */
+@media (min-width: 861px) {
+  .gma .gma-hint { opacity: 1; transform: none; pointer-events: auto; }
+  .gma.has-tease .gma-hint { opacity: 0; transform: translateX(14px) scale(.96); pointer-events: none; }
+}
+
+/* The pop-up: ready searches for this part of the site and a line to type in */
+.gma-tease { position: fixed; z-index: 71; right: 28px; bottom: calc(28px + 48px + 14px + var(--gma-lift, 0px)); width: 340px; padding: 14px 16px 16px; border-radius: 18px; background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+  opacity: 0; transform: translateY(10px) scale(.98); transform-origin: right bottom; transition: opacity .3s var(--ease), transform .45s var(--ease); }
+.gma-tease.is-on { opacity: 1; transform: none; }
+.gma-tease[hidden] { display: none; }
+.gma-tease-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.gma-tease-who { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--mute); }
+.gma-tease-disc { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #0e0e10; }
+.gma-tease-disc svg { width: 28px; height: 28px; color: #fff; }
+.gma-tease-disc .lk-br { stroke: #e3192f; }
+.gma-tease-x { width: 32px; height: 32px; margin-right: -6px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--mute); cursor: pointer; }
+.gma-tease-x:hover { background: var(--sf); color: var(--ink); }
+.gma-tease-x svg { width: 18px; height: 18px; }
+.gma-tease-t { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.gma-tease-p { margin: 4px 0 12px; font-size: 13.5px; line-height: 1.45; color: var(--mute); }
+.gma-tease-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.gma-tease-chips button { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; transition: border-color .2s, color .2s; }
+.gma-tease-chips button:hover { border-color: var(--red); color: var(--red); }
+.gma-tease-f { display: flex; gap: 6px; }
+.gma-tease-f input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border: 1px solid var(--line); border-radius: 21px; background: var(--sf, #f3f3f4); color: var(--ink); font: inherit; font-size: 14px; }
+.gma-tease-f input:focus { outline: none; border-color: var(--ink); background: var(--bg); }
+.gma-tease-f button { height: 42px; padding: 0 18px; border: 0; border-radius: 21px; background: var(--red); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.gma-tease-f button:hover { background: var(--red-h, #b80d24); }
+
+/* Phone: a card above the tab bar, pointing at the agent tab in its middle */
+@media (max-width: 760px) {
+  .gma-tease { left: 12px; right: 12px; width: auto; bottom: calc(var(--tab, 50px) + env(safe-area-inset-bottom) + 12px); transform-origin: center bottom; }
+  .gma-tease::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; margin-left: -6px; background: var(--bg); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: rotate(45deg); }
+  .gma-tease-f input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .gma-tease { transition: none; } }

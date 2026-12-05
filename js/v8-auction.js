@@ -30,12 +30,30 @@
   // three auction categories: the active one shows its session, the rest wait for a date
   function cats(groups, keys) {
     var next = {}; keys.forEach(function (k) { var c = V.aucCat(at(groups[k][0])); if (c && !next[c.day]) next[c.day] = groups[k]; });
+    var all = Object.keys(CARS).map(function (k) { return CARS[k]; }).filter(function (c) { return !G.isSold(c) && G.photos(c).length >= 3; });
+    var pick = { "ოთხშაბათი": all.filter(G.isTransit)[0], "პარასკევი": all.filter(G.isRestore)[0] };
+    var short = { "ხუთშაბათი": "ადგილზე მყოფი", "ოთხშაბათი": "გზაში მყოფი", "პარასკევი": "დაზიანებული" };
     $("aCats").innerHTML = V.AUC.map(function (c, i) {
-      var g = next[c.day];
-      var when = g ? V.wd(at(g[0])) + ", " + G.tbilisiDate(at(g[0])) + ", " + G.tbilisiTime(at(g[0])) : "სესიის თარიღი დაზუსტდება";
-      return '<a class="acat' + (g ? " is-on" : "") + '" href="' + (g ? "#lots" : "rules.html") + '"><span class="acat__n num">0' + (i + 1) + '</span><h3>' + esc(c.name) + "</h3><p>" + esc(c.note) + '</p><span class="acat__s"><i></i>' + esc(when) + (g ? ' · <b class="num">' + g.length + " ლოტი</b>" : "") + "</span></a>";
+      var g = next[c.day], photo = "";
+      if (g) { var l = g[0]; photo = (V.lotPhotos(l, CARS[l.car_id]) || [])[0] || ""; }
+      else if (pick[c.day]) photo = G.photos(pick[c.day])[0];
+      var when = g ? V.wd(at(g[0])) + ", " + G.tbilisiDate(at(g[0])) + ", " + G.tbilisiTime(at(g[0])) + " · " + g.length + " ლოტი" : "სესიის თარიღი დაზუსტდება";
+      return '<a class="tile rv rv-d' + i + (g ? " is-on" : "") + '" href="' + (g ? "#lots" : "rules.html") + '">' + (photo ? '<img src="' + esc(G.thumb(photo, 1000)) + '" alt="" loading="lazy" decoding="async">' : "") +
+        '<span class="tile__n">' + esc(short[c.day] || c.name) + '</span><span class="tile__c">' + esc(when) + '</span><span class="round round--photo" aria-hidden="true">' + V.I.go + "</span></a>";
     }).join("");
+    V.reveal($("aCats"));
   }
+
+  // the hero's bottom bars (as on the market hero): the session's first lots; the rules rows show real lot photos
+  function heroLots(list) {
+    var el = $("aBars"); if (!el) return;
+    var top = list.slice(0, 4);
+    el.style.setProperty("--n", top.length);
+    el.innerHTML = top.map(function (l) { return '<a href="' + V.lotHref(l) + '"><b>' + esc([l.year, l.brand, l.model].filter(Boolean).join(" ")) + '</b><small class="num">ლოტი ' + esc(l.id) + " · " + G.tbilisiTime(l.turn_at || l.starts_at) + " · " + V.usdC(l.starting_cents) + "</small></a>"; }).join("");
+    var photos = list.slice(4).map(function (l) { return (V.lotPhotos(l, CARS[l.car_id]) || [])[0]; }).filter(Boolean);
+    document.querySelectorAll("[data-rule-img]").forEach(function (img, i) { var p = photos[i]; if (p) img.src = G.thumb(p, 1200); });
+  }
+
 
   $("lotGrid").innerHTML = V.skel(8);
   Promise.all([G.loadLots(), G.loadCars().catch(function () { return []; })]).then(function (r) {
@@ -54,10 +72,11 @@
     var keys = Object.keys(groups).sort();
     if (S.day && !groups[S.day]) S.day = "";
     var first = groups[keys[0]].sort(function (a, b) { return new Date(a.turn_at || a.starts_at) - new Date(b.turn_at || b.starts_at); })[0];
-    $("aTitle").textContent = G.tbilisiDate(at(first)) + ", " + G.tbilisiTime(at(first));
+    $("aTitle").innerHTML = G.tbilisiDate(at(first)) + ",<br>" + G.tbilisiTime(at(first));
     $("aKicker").textContent = "შემდეგი სესია · " + V.wd(at(first)) + " · " + cat(at(first));
     $("aSub").textContent = groups[keys[0]].length + " ლოტი. ყოველი ლოტი 1 წუთი გრძელდება. მონაწილეობისთვის საჭიროა რეგისტრაცია და 500 ₾ დეპოზიტი.";
     cats(groups, keys);
+    heroLots(groups[keys[0]].slice().sort(function (a, b) { return new Date(a.turn_at || a.starts_at) - new Date(b.turn_at || b.starts_at); }));
     V.countdown($("aClock"), new Date(at(first)).getTime(), "მიმდინარეობს");
     $("lLead").textContent = keys.length > 1 ? LOTS.length + " ლოტი " + keys.length + " სესიაში." : LOTS.length + " ლოტი · " + cat(at(first));
     $("days").innerHTML = '<button type="button" data-day="" aria-pressed="false"><b>ყველა სესია</b><small class="num">' + LOTS.length + " ლოტი</small></button>" + keys.map(function (k) {

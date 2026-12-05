@@ -159,7 +159,7 @@
     function on() {
       ticking = false;
       var y = window.scrollY, limit = hero ? hero.offsetHeight - h.offsetHeight - 10 : 0;
-      if (hero) h.classList.toggle("is-solid", y > limit);
+      if (hero) h.classList.toggle("is-solid", y > 60); // solid as soon as the page moves, so hero text never slides under a see-through header
       var hide = y > Math.max(limit, 120) + 160 && y > last + 2 && !document.body.classList.contains("is-locked");
       if (hide) h.classList.add("is-hidden"); else if (y < last - 2 || y < 120) h.classList.remove("is-hidden");
       document.body.classList.toggle("head-hidden", h.classList.contains("is-hidden"));

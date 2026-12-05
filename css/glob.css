@@ -185,4 +185,57 @@
 .tool__box .btn, .tool__side .btn { white-space: normal; height: auto; min-height: var(--h); padding-block: 10px; text-align: center; line-height: 1.3; }
 .tool > *, .fgrid > * { min-width: 0; }
 /* Main page hero (26 Nov): the road photo has a bright sunset sky at the top; darken the top so the logo and the switch read. */
-@media (min-width: 861px) { .g-hero::after { background: linear-gradient(180deg, rgba(0, 0, 0, .58) 0%, rgba(0, 0, 0, .18) 16%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, .52) 100%); } }
+@media (min-width: 861px) { .g-hero::after { background: linear-gradient(90deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .22) 38%, rgba(0, 0, 0, 0) 56%), linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .12) 16%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, .6) 100%); } }
+
+/* import tools pop-up (5 Dec 2026) */
+
+/* small pop-up with the working calculator */
+.gpop { border: 0; padding: 0; border-radius: 16px; width: min(460px, calc(100vw - 32px)); background: var(--card); color: var(--ink); }
+.gpop::backdrop { background: rgba(10, 10, 12, .55); }
+.gpop__h { display: flex; justify-content: space-between; align-items: center; padding: 14px 14px 6px 22px; }
+.gpop__h b { font-size: 18px; font-weight: 500; }
+.gpop__p { padding: 10px 22px 22px; display: grid; gap: 16px; }
+.gpop__p[hidden] { display: none; }
+.gpop label { display: grid; gap: 6px; font-size: 13px; color: var(--ink2); }
+.gpop__g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gpop__g label:last-child { grid-column: span 2; }
+.gpop__r { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 0; border-top: 1px solid var(--line); }
+.gpop__r span { font-size: 14px; color: var(--ink2); }
+.gpop__r small { display: block; font-size: 12px; }
+.gpop__r b { font-size: 36px; font-weight: 400; letter-spacing: -.02em; }
+.gpop__row { display: flex; gap: 8px; }
+.gpop__row .btn { height: 46px; flex: none; }
+.gpop__hint { font-size: 13.5px; color: var(--ink2); margin: -6px 0 0; }
+.gpop__more { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .gpop { margin: auto 0 0; width: 100vw; max-width: 100vw; border-radius: 18px 18px 0 0; } }
+
+/* Import hero: the five glob.ge tools along the bottom, in the market hero's bar style (5 Dec 2026) */
+.gbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: clamp(26px, 4vh, 44px); }
+.gbar > * { position: relative; display: grid; gap: 3px; padding-top: 12px; text-align: left; color: #fff; font: inherit; background: none; border: 0; cursor: pointer; }
+.gbar > *::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .35); transition: background .3s; }
+.gbar > *:hover::before, .gbar > *:focus-visible::before { background: var(--red); }
+.gbar b { font-size: 15px; font-weight: 500; }
+.gbar small { font-size: 13px; color: rgba(255, 255, 255, .72); }
+
+/* Import steps: the market photo tiles, two by two */
+.g-steps .tile { grid-column: span 3; aspect-ratio: 16 / 10; text-align: left; font: inherit; border: 0; padding: 0; cursor: pointer; }
+
+/* Import terms: numbered lines in the market service row */
+.g-terms { list-style: none; margin: 22px 0 0; padding: 0; counter-reset: tm; border-top: 1px solid var(--line); }
+.g-terms li { counter-increment: tm; position: relative; padding: 12px 0 12px 34px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.g-terms li::before { content: counter(tm, decimal-leading-zero); position: absolute; left: 0; top: 15px; color: var(--red); font-size: 13px; font-variant-numeric: tabular-nums; }
+.g-terms b { color: var(--red); font-weight: 500; }
+
+@media (max-width: 860px) {
+  .gbar { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
+  .gbar::-webkit-scrollbar { display: none; }
+  .gbar > * { flex: 0 0 auto; min-width: 128px; }
+  .gbar b { font-size: 14px; }
+  .gbar small { font-size: 12px; }
+  .g-steps .tile { grid-column: span 6; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 760px) {
+  .tiles.g-steps .tile, .tiles.g-steps .tile:first-child { grid-column: span 1; aspect-ratio: 1 / 1.08; }
+  .tiles.g-steps .tile__n { right: 12px; }
+  .tiles.g-steps .tile__c { right: 50px; line-height: 1.3; }
+}

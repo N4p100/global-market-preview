@@ -186,22 +186,3 @@
 .tool > *, .fgrid > * { min-width: 0; }
 /* Main page hero (26 Nov): the road photo has a bright sunset sky at the top; darken the top so the logo and the switch read. */
 @media (min-width: 861px) { .g-hero::after { background: linear-gradient(180deg, rgba(0, 0, 0, .58) 0%, rgba(0, 0, 0, .18) 16%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, .52) 100%); } }
-
-/* ---------- import side without stock photos (Mate, 5 Dec: only the office and ship photos) ---------- */
-.chapter--plain { min-height: 0; background: #0e0e10; }
-.chapter--plain::after { display: none; }
-.chapter--plain .chapter__b { padding-block: clamp(56px, 9vw, 120px); }
-.g-tiles--plain .tile, .g-tiles--plain .tile:nth-child(1), .g-tiles--plain .tile:nth-child(2) { aspect-ratio: 16 / 11; background: #16171a; }
-.g-tiles--plain .tile::after { display: none; }
-.g-tiles--plain .tile:first-child { background: var(--red); }
-.g-tiles--plain .tile:first-child .round { background: #fff; color: var(--red); }
-.g-tiles--plain .tile--soon { background: #2b2c30; }
-[data-theme="dark"] .g-tiles--plain .tile:not(:first-child) { background: #1c1d21; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
-.atile--plain { min-height: 0; background: var(--red); }
-.atile--plain::after { display: none; }
-.atile--plain .btn--white { background: #fff; color: #0e0e10; }
-.atile--plain:hover .btn--white, .atile--plain .btn--white:hover { background: #f1f1f2; }
-@media (max-width: 860px) {
-  .g-tiles--plain .tile:first-child { aspect-ratio: 16 / 9; }
-  .g-tiles--plain .tile:not(:first-child) { aspect-ratio: 1 / .85; }
-}

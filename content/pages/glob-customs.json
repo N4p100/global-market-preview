@@ -4,8 +4,8 @@
     "description": "ავტომობილის განბაჟების ხარჯი წლის, ძრავის მოცულობის და ტიპის მიხედვით."
   },
   "photo": {
-    "src": "/assets/glob/ship.jpg",
-    "phone": "/assets/glob/ship-m.jpg"
+    "src": "/assets/glob/terminal.jpg",
+    "phone": "/assets/glob/terminal-m.jpg"
   },
   "kicker": "იმპორტი · ნაბიჯი 03",
   "title": "განბაჟების კალკულატორი",

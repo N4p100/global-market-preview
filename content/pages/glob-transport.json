@@ -4,8 +4,8 @@
     "description": "ავტომობილის ტრანსპორტირების ფასი ამერიკის ნებისმიერი აუქციონიდან ფოთამდე და ბათუმამდე, აუქციონის საკომისიოსთან ერთად."
   },
   "photo": {
-    "src": "/assets/glob/ship.jpg",
-    "phone": "/assets/glob/ship-m.jpg"
+    "src": "/assets/glob/yard.jpg",
+    "phone": "/assets/glob/yard-m.jpg"
   },
   "kicker": "იმპორტი · ნაბიჯი 03",
   "title": "ტრანსპორტირების კალკულატორი",

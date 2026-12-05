@@ -4,7 +4,8 @@
     "description": "ავტომობილის საბუთის შემოწმება ყიდვამდე: რომელი საბუთით შეიძლება ავტომობილის ჩამოყვანა საქართველოში."
   },
   "photo": {
-    "src": "/assets/glob/office.jpg"
+    "src": "/assets/glob/docs.jpg",
+    "phone": "/assets/glob/docs-m.jpg"
   },
   "kicker": "იმპორტი · ნაბიჯი 02",
   "title": "საბუთის შემოწმება",

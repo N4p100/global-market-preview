@@ -1,0 +1,16 @@
+# Global Market
+
+> Global Market sells used cars in Tbilisi, Georgia: cars already in Georgia (customs cleared, can be seen and test-driven), cars on the way from the US, and cars for restoration. Prices are in US dollars and lari. Leasing with a 20% down payment over up to 60 months; marked cars carry a 6-month engine and gearbox warranty. Phone +995 551 11 99 42. Part of Global Auto Import.
+
+Language of the site: Georgian.
+
+## Pages
+
+- [მანქანები იყიდება თბილისში და გზაში · Global Market](https://globalmarket.ge/)
+- [იყიდება მანქანები · ყველა ავტომობილი · Global Market](https://globalmarket.ge/cars)
+- [ავტომობილები ლიზინგით · 20%-იანი შენატანით · Global Market](https://globalmarket.ge/leasing)
+- [გაყიდე მანქანა · ავტომობილის გაყიდვა Global Market-ზე](https://globalmarket.ge/sell)
+- [გაყიდული ავტომობილები · Global Market](https://globalmarket.ge/sold)
+- [ჩვენს შესახებ · Global Market](https://globalmarket.ge/about)
+- [კონტაქტი · Global Market, თბილისი](https://globalmarket.ge/contact)
+- [Global ასისტენტი · მანქანის ძებნა](https://globalmarket.ge/assistant)

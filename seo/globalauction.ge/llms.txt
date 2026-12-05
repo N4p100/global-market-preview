@@ -1,0 +1,10 @@
+# Global Auction
+
+> Global Auction is an online car auction in Georgia run by Global Auto: weekly sessions, each lot lasts 1 minute, 500 GEL deposit, winner pays within 3 working days.
+
+Language of the site: Georgian.
+
+## Pages
+
+- [მანქანის აუქციონი საქართველოში · Global Auction](https://globalauction.ge/)
+- [აუქციონის წესები · Global Auction](https://globalauction.ge/rules)

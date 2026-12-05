@@ -48,10 +48,6 @@
       {
         "link": "sell.html",
         "label": "ავტომობილის გაყიდვა"
-      },
-      {
-        "link": "assistant.html",
-        "label": "მანქანის ძებნა"
       }
     ],
     "auction_title": "აუქციონი",

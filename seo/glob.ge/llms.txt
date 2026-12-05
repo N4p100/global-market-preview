@@ -1,0 +1,18 @@
+# Global Auto Import
+
+> Global Auto Import (since 2017) buys cars for customers at US auctions (Copart, IAAI), ships them insured in containers to Poti (Batumi +250 USD), clears customs and prepares documents. Free document check before buying; problem titles prepared for export free of charge. Customs and transport calculators on the site. Offices in Tbilisi, Poti, Batumi, Rustavi and Gori. Phone +995 32 2 42 42 88, info@glob.ge.
+
+Language of the site: Georgian.
+
+## Pages
+
+- [მანქანის ჩამოყვანა ამერიკიდან · Global Auto Import](https://glob.ge/)
+- [რა ღირს მანქანის ჩამოყვანა ამერიკიდან · ტრანსპორტირების ფასი](https://glob.ge/transport)
+- [განბაჟების კალკულატორი 2026 · ავტომობილის განბაჟება](https://glob.ge/customs)
+- [აუქციონის მანქანის საბუთის შემოწმება · Global Auto Import](https://glob.ge/documents)
+- [კონტეინერის ძიება · სად არის ჩემი მანქანა](https://glob.ge/tracking)
+- [ჩვენ შესახებ · Global Auto Import, ავტოიმპორტი 2017 წლიდან](https://glob.ge/about)
+- [კონტაქტი და ოფისები · Global Auto Import](https://glob.ge/contact)
+- [პარტნიორობა ავტოდილერებისთვის · Global Auto Import](https://glob.ge/partner)
+- [კარიერა · Global Auto Import](https://glob.ge/career)
+- [მოითხოვე ზარი · ავტომობილის ჩამოყვანა ამერიკიდან](https://glob.ge/call)

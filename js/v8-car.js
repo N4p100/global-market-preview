@@ -38,9 +38,34 @@
     row.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); row.querySelectorAll("img").forEach(function (im) { im.addEventListener("load", sync); }); sync();
   }
 
+  /* Search engines and AI search (7 Dec 2026): each car page names its own address and describes the car as
+     schema.org Car with an Offer, the way Google shows price and availability. Address in the live site's form. */
+  function seoCar(c, title) {
+    var url = "https://globalmarket.ge/car?id=" + encodeURIComponent(c.id), usd = G.num(c.price_usd);
+    function tag(sel, make) { var el = document.head.querySelector(sel); if (!el) { el = make(); document.head.appendChild(el); } return el; }
+    tag('link[rel="canonical"]', function () { var l = document.createElement("link"); l.rel = "canonical"; return l; }).href = url;
+    tag('meta[property="og:url"]', function () { var m = document.createElement("meta"); m.setAttribute("property", "og:url"); return m; }).setAttribute("content", url);
+    var desc = [title, usd ? G.n(usd) + " $" : "", G.num(c.mileage) != null ? G.n(c.mileage) + " კმ" : "", G.tv(c.fuel), G.tv(c.transmission), status(c)].filter(Boolean).join(" · ");
+    var d = document.head.querySelector('meta[name="description"]'); if (d) d.setAttribute("content", desc);
+    var ogt = document.head.querySelector('meta[property="og:title"]'); if (ogt) ogt.setAttribute("content", title + " · Global Market");
+    var photos = (G.photos(c) || []).slice(0, 6).map(function (u) { return new URL(u, location.href).href; });
+    if (photos[0]) { var ogi = document.head.querySelector('meta[property="og:image"]'); if (ogi) ogi.setAttribute("content", photos[0]); }
+    var car = { "@context": "https://schema.org", "@type": "Car", "@id": url + "#car", name: title, url: url, image: photos,
+      brand: c.brand ? { "@type": "Brand", name: c.brand } : undefined, model: c.model || undefined, vehicleModelDate: c.year ? String(c.year) : undefined,
+      vehicleIdentificationNumber: c.vin || undefined, fuelType: G.tv(c.fuel) || undefined, vehicleTransmission: G.tv(c.transmission) || undefined,
+      bodyType: G.tv(c.body_type) || undefined, color: G.tv(c.color) || undefined,
+      mileageFromOdometer: G.num(c.mileage) != null ? { "@type": "QuantitativeValue", value: G.num(c.mileage), unitCode: "KMT" } : undefined,
+      itemCondition: "https://schema.org/UsedCondition",
+      offers: usd ? { "@type": "Offer", price: usd, priceCurrency: "USD", url: url, itemCondition: "https://schema.org/UsedCondition",
+        availability: G.isSold(c) ? "https://schema.org/SoldOut" : "https://schema.org/InStock", seller: { "@id": "https://globalmarket.ge/#autodealer" } } : undefined };
+    var ld = document.getElementById("carLd") || document.head.appendChild(Object.assign(document.createElement("script"), { id: "carLd", type: "application/ld+json" }));
+    ld.textContent = JSON.stringify(car);
+  }
+
   function render(c, all) {
     var title = name(c), url = "https://globalmarket.ge/car.html#" + c.id, hello = "მოგესალმებით. მაინტერესებს " + title + " (ID " + c.id + "). " + url;
     document.title = title + " · Global Market";
+    seoCar(c, title);
     $("crumb").textContent = title;
     $("title").textContent = title;
     $("meta").innerHTML = "<span>" + esc(status(c)) + '</span><span aria-hidden="true">·</span><span>ID ' + esc(c.id) + "</span>" + (c.vin ? '<span aria-hidden="true">·</span><span>VIN …' + esc(String(c.vin).slice(-6)) + "</span>" : "");

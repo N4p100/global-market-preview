@@ -232,7 +232,7 @@
     var G = window.GM, V = window.V8;
     G.loadCars().then(function (all) {
       var live = (all || []).filter(function (c) { return !G.isSold(c); });
-      var tr = live.filter(G.isTransit).sort(function (a, b) { return new Date(a.arrival_date || "2100-01-01") - new Date(b.arrival_date || "2100-01-01"); });
+      var tr = live.filter(G.isTransit).sort(function (a, b) { return (G.num(b.price_usd) || 0) - (G.num(a.price_usd) || 0); }); // most valuable first (5 Dec 2026)
       if (tr.length) {
         $("#trN").innerHTML = tr.length + "<small>ავტომობილი გზაში</small>";
         $("#trRow").innerHTML = tr.map(function (c) { return V.carCard(c, { eta: true }); }).join("");

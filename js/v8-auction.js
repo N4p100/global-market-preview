@@ -31,11 +31,12 @@
   function cats(groups, keys) {
     var next = {}; keys.forEach(function (k) { var c = V.aucCat(at(groups[k][0])); if (c && !next[c.day]) next[c.day] = groups[k]; });
     var all = Object.keys(CARS).map(function (k) { return CARS[k]; }).filter(function (c) { return !G.isSold(c) && G.photos(c).length >= 3; });
-    var pick = { "ოთხშაბათი": all.filter(G.isTransit)[0], "პარასკევი": all.filter(G.isRestore)[0] };
+    var dear = function (a, b) { return (G.num(b.price_usd) || 0) - (G.num(a.price_usd) || 0); };
+    var pick = { "ოთხშაბათი": all.filter(G.isTransit).sort(dear)[0], "პარასკევი": all.filter(G.isRestore).sort(dear)[0] };
     var short = { "ხუთშაბათი": "ადგილზე მყოფი", "ოთხშაბათი": "გზაში მყოფი", "პარასკევი": "დაზიანებული" };
     $("aCats").innerHTML = V.AUC.map(function (c, i) {
       var g = next[c.day], photo = "";
-      if (g) { var l = g[0]; photo = (V.lotPhotos(l, CARS[l.car_id]) || [])[0] || ""; }
+      if (g) { var l = g.slice().sort(function (a, b) { return (b.starting_cents || 0) - (a.starting_cents || 0); })[0]; photo = (V.lotPhotos(l, CARS[l.car_id]) || [])[0] || ""; }
       else if (pick[c.day]) photo = G.photos(pick[c.day])[0];
       var when = g ? V.wd(at(g[0])) + ", " + G.tbilisiDate(at(g[0])) + ", " + G.tbilisiTime(at(g[0])) + " · " + g.length + " ლოტი" : "სესიის თარიღი დაზუსტდება";
       return '<a class="tile rv rv-d' + i + (g ? " is-on" : "") + '" href="' + (g ? "#lots" : "rules.html") + '">' + (photo ? '<img src="' + esc(G.thumb(photo, 1000)) + '" alt="" loading="lazy" decoding="async">' : "") +
@@ -44,13 +45,15 @@
     V.reveal($("aCats"));
   }
 
-  // the hero's bottom bars (as on the market hero): the session's first lots; the rules rows show real lot photos
+  // the hero's bottom bars (as on the market hero): the session's four most valuable lots by name and turn, no price
+  // (5 Dec 2026, Mate: cheap cars up front read as cheap); the rules rows show photos of the same top lots
   function heroLots(list) {
     var el = $("aBars"); if (!el) return;
+    list = list.slice().sort(function (a, b) { return (b.starting_cents || 0) - (a.starting_cents || 0); });
     var top = list.slice(0, 4);
     el.style.setProperty("--n", top.length);
-    el.innerHTML = top.map(function (l) { return '<a href="' + V.lotHref(l) + '"><b>' + esc([l.year, l.brand, l.model].filter(Boolean).join(" ")) + '</b><small class="num">ლოტი ' + esc(l.id) + " · " + G.tbilisiTime(l.turn_at || l.starts_at) + " · " + V.usdC(l.starting_cents) + "</small></a>"; }).join("");
-    var photos = list.slice(4).map(function (l) { return (V.lotPhotos(l, CARS[l.car_id]) || [])[0]; }).filter(Boolean);
+    el.innerHTML = top.map(function (l) { return '<a href="' + V.lotHref(l) + '"><b>' + esc([l.year, l.brand, l.model].filter(Boolean).join(" ")) + '</b><small class="num">ლოტი ' + esc(l.id) + " · " + G.tbilisiTime(l.turn_at || l.starts_at) + "</small></a>"; }).join("");
+    var photos = list.slice(1, 4).map(function (l) { var ph = V.lotPhotos(l, CARS[l.car_id]) || []; return ph[1] || ph[0]; }).filter(Boolean);
     document.querySelectorAll("[data-rule-img]").forEach(function (img, i) { var p = photos[i]; if (p) img.src = G.thumb(p, 1200); });
   }
 

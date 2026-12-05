@@ -12,7 +12,7 @@
   var tabs = [
     { href: base + "glob/index.html", label: "მთავარი", on: SEC === "import", icon: ic('<path d="M3 17.5c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M5 14.5 4 9.5h16l-1 5"/><path d="M8 9.5V6h8v3.5"/>') },
     { href: base + "index.html", label: "მარკეტი", on: SEC === "market", icon: ic('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>') },
-    { agent: true, label: "აგენტი" },
+    { agent: true, label: "Global AI" },
     { href: base + "auction/index.html", label: "აუქციონი", on: SEC === "auction", icon: ic('<path d="m14 4 6 6"/><path d="m11.5 6.5 6 6"/><path d="M12.8 5.2 7.2 10.8M16.8 9.2l-5.6 5.6"/><path d="m9 13-6 6"/><path d="M13 21h8"/>') },
     { menu: true, label: "მენიუ", icon: ic('<path d="M4 7h16M4 12h16M4 17h16"/>') },
   ];

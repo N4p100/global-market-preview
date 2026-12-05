@@ -7,7 +7,6 @@
 
   /* Hero: scenes are generated around these real cars; captions come from the live record. */
   var SLIDES = [
-    { id: 203, img: "hero-taycan", pos: "62% 50%" },
     { id: 95, img: "hero-etron", pos: "64% 50%" },
     { id: 221, img: "hero-x5", pos: "70% 50%" }
   ];
@@ -104,7 +103,7 @@
     V.reveal($("transit"));
   }
 
-  function auction(lots, byId) {
+  function auction(lots) {
     var up = V.liveLots(lots);
     if (!up.length) return;
     function at(l) { return l.session_at || l.starts_at; }
@@ -117,8 +116,6 @@
     $("fSess").textContent = keys.length;
     V.countdown($("auClock"), new Date(at(first)).getTime(), "მიმდინარეობს");
     $("auSess").innerHTML = keys.map(function (k) { var g = groups[k], wdn = V.wd(at(g[0])); return '<a href="' + B + "auction/index.html?day=" + k + '#lots"><span>' + esc(wdn + ", " + G.tbilisiDate(at(g[0]))) + "<br><small>" + esc((V.aucCat(at(g[0])) || {}).name || "ავტომობილები") + '</small></span><small class="num">' + g.length + " ლოტი</small></a>"; }).join("");
-    var nx = groups[keys[0]].slice(0, 4);
-    $("auLots").innerHTML = nx.map(function (l) { return V.lotCard(l, (byId || {})[l.car_id]); }).join("");
     $("auction").hidden = false;
     V.reveal($("auction"));
   }
@@ -148,7 +145,7 @@
     V.wireRow($("newRow"), $("newPrev"), $("newNext"));
     services(live);
     transit(live);
-    auction(r[1] || [], byId);
+    auction(r[1] || []);
   }).catch(function () {
     hero({});
     $("newRow").innerHTML = '<div class="empty"><h3>მონაცემები ვერ ჩაიტვირთა</h3><p>შეამოწმეთ ინტერნეტი და სცადეთ ხელახლა.</p><button class="btn btn--ink" type="button" onclick="location.reload()">ხელახლა ცდა</button></div>';

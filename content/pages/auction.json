@@ -5,8 +5,8 @@
   },
   "hero": {
     "photo": {
-      "src": "/assets/v8/auction-hall.jpg",
-      "phone": "/assets/v8/auction-hall-m.jpg"
+      "src": "/assets/v8/hero-q8.jpg",
+      "phone": "/assets/v8/hero-q8-m.jpg"
     },
     "button": "ლოტების ნახვა",
     "button2": "რეგისტრაცია"

@@ -753,10 +753,6 @@ a.cbig:hover { color: var(--red); }
 
 /* CMS: a section hidden in edit mode is not shown to visitors */
 html:not(.gm-editing) [data-c-hide] { display: none !important; }
-/* market page: the next session's first lots under the auction block (5 Dec 2026) */
-#auction .aulots { margin-top: clamp(16px, 2vw, 24px); }
-#auction #auSess[hidden] { display: none; }
-@media (max-width: 640px) { #auction .aulots { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 4px; scrollbar-width: none; } #auction .aulots::-webkit-scrollbar { display: none; } #auction .aulots > * { scroll-snap-align: start; } }
 /* auction page in the market page's own blocks (5 Dec 2026): hero bars of real lots, photo category tiles, rules as service rows */
 .ahero::after { background: linear-gradient(90deg, rgba(0, 0, 0, .66) 0%, rgba(0, 0, 0, .34) 36%, rgba(0, 0, 0, 0) 58%), linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .55) 100%); }
 .ahero img { object-position: 78% 50%; }

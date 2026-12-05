@@ -20,8 +20,8 @@
   --mute: #6c6e75;
   --line: #dcdde1;
   --f: "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --wrap: 1440px;
-  --pad: clamp(16px, 4vw, 56px);
+  --wrap: 2400px;
+  --pad: clamp(16px, 4.2vw, 96px);
   --sec: clamp(72px, 9vw, 136px);
   --r: 12px;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -418,6 +418,9 @@ ul { padding: 0; list-style: none; }
 .fbtn { display: none; }
 .filters__x, .filters__go { display: none; }
 @media (max-width: 1180px) { .grid { grid-template-columns: repeat(2, 1fr); } .grid--4 { grid-template-columns: repeat(3, 1fr); } }
+/* Wide screens (6 Dec): the page now uses the full width, so car grids gain columns instead of growing giant cards. */
+@media (min-width: 1680px) { .grid { grid-template-columns: repeat(4, 1fr); } .grid--4 { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 2200px) { .grid { grid-template-columns: repeat(5, 1fr); } .grid--4 { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 960px) {
   .finder { grid-template-columns: 1fr; }
   .fbtn { display: inline-flex; }

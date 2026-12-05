@@ -34,9 +34,10 @@
 /* ---------- contract terms ---------- */
 .terms { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 .terms h2 { max-width: 14ch; }
-.terms__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.terms__list li { display: flex; gap: 14px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1.4vw, 20px); }
-.terms__list li::before { content: ""; flex: none; width: 18px; height: 10px; border-left: 2px solid var(--red); border-bottom: 2px solid var(--red); transform: translateY(-4px) rotate(-45deg); }
+/* Same numbered lines as the import home (.g-terms), 6 Dec: ticks are off-brand and the flex row split "უფასოდ" off */
+.terms__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); counter-reset: tm; }
+.terms__list li { counter-increment: tm; position: relative; padding: 20px 0 20px 44px; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1.4vw, 20px); }
+.terms__list li::before { content: counter(tm, decimal-leading-zero); position: absolute; left: 0; top: 25px; color: var(--red); font-size: 14px; font-variant-numeric: tabular-nums; }
 .terms__list b { font-weight: 500; color: var(--red); }
 @media (max-width: 860px) {
   .terms { grid-template-columns: 1fr; gap: 28px; }
@@ -138,7 +139,10 @@
 .carriers input:checked + span, .yesno input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .carriers input:focus-visible + span, .yesno input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 2px; }
 .consent { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0; font-size: 13px; color: var(--ink2); line-height: 1.45; }
-.consent input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--red); }
+.consent input { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; flex: none; margin: 0; border: 1.5px solid var(--mute); border-radius: 5px; background: transparent; display: grid; place-items: center; cursor: pointer; }
+.consent input:checked { background: var(--pri); border-color: var(--pri); }
+.consent input:checked::after { content: ""; width: 10px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateY(-1px) rotate(-45deg); }
+.consent input:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
 .consent a { text-decoration: underline; }
 .consent.is-bad, .yesno.is-bad legend { color: var(--red); }
 .form-done { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--sf); font-size: 14px; }
@@ -149,15 +153,21 @@
 .jobs { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .jobs li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .jobs b { font-size: clamp(18px, 1.6vw, 22px); font-weight: 400; }
-.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.cards3 .box { display: grid; gap: 10px; align-content: start; }
-.cards3 .box__big { color: var(--ink); margin-top: 8px; font-size: clamp(30px, 3vw, 40px); }
+/* Import contact as rule-separated rows like the Market contact page (6 Dec): three equal boxed cards read as a
+   different designer's page. Name left, number in the middle, hours right; one column on a phone. */
+.cards3 { display: block; border-top: 1px solid var(--line); }
+.cards3 .box { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 30px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 4px 40px; align-items: center; }
+.cards3 .box .label { grid-column: 1; grid-row: 1; }
+.cards3 .box h3 { grid-column: 1; grid-row: 2; margin-top: 4px !important; }
+.cards3 .box__big { grid-column: 2; grid-row: 1 / 3; color: var(--ink); font-size: clamp(30px, 3vw, 40px); font-weight: 300; letter-spacing: -.02em; }
+.cards3 .box p { grid-column: 3; grid-row: 1 / 3; color: var(--mute); margin: 0; }
 .offices__list--map li { grid-template-columns: 110px 1fr auto; align-items: baseline; }
 .offices__list--map a { font-size: 14px; color: var(--red); font-weight: 500; }
 .page-index .tool, .sec .tool { align-items: start; }
 @media (max-width: 960px) {
   .tool { grid-template-columns: 1fr; }
-  .cards3 { grid-template-columns: 1fr; }
+  .cards3 .box { grid-template-columns: 1fr; gap: 6px; padding: 24px 0; }
+  .cards3 .box .label, .cards3 .box h3, .cards3 .box__big, .cards3 .box p { grid-column: 1; grid-row: auto; }
 }
 @media (max-width: 560px) {
   .fgrid { grid-template-columns: 1fr; }
@@ -170,11 +180,11 @@
 .pband { position: relative; min-height: min(62svh, 560px); display: flex; align-items: flex-end; color: #fff; background: #111214; overflow: hidden; margin-bottom: clamp(28px, 4vw, 56px); padding: calc(var(--head) + 48px) 0 clamp(28px, 4vw, 48px); }
 .pband picture, .pband > picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pband img { width: 100%; height: 100%; object-fit: cover; }
-.pband::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, .1) 50%, rgba(0, 0, 0, .7) 100%); }
+.pband::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .2) 24%, rgba(0, 0, 0, .42) 48%, rgba(0, 0, 0, .78) 100%); }
 .pband .wrap { position: relative; z-index: 1; width: 100%; }
 .pband .phead { margin-bottom: 0; }
-.pband .crumbs, .pband .crumbs a { color: rgba(255, 255, 255, .8); }
-.pband .label { color: #fff; opacity: .9; }
+.pband .crumbs, .pband .crumbs a { color: rgba(255, 255, 255, .92); }
+.pband .label { color: #fff; }
 .pband .lead { color: rgba(255, 255, 255, .9); }
 .pband h1 { text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
 @media (max-width: 760px) {
@@ -242,3 +252,4 @@
 
 /* Transport calculator (6 Dec): before a price is typed the sums read a quiet "0 $", not red dashes that looked broken. */
 #tOut:empty::before, #fOut:empty::before, #fTotal:empty::before, #tSum:empty::before { content: "0 $"; color: var(--mute); }
+.cards3 .box > a:not(.box__big) { justify-self: start; grid-column: 1; }

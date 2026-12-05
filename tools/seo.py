@@ -28,7 +28,7 @@ PAGES = {
     "leasing.html": ("leasing", "market", "ლიზინგი", True),
     "sell.html": ("sell", "market", "ავტომობილის გაყიდვა", True),
     "sold.html": ("sold", "market", "გაყიდული ავტომობილები", True),
-    "about.html": ("about", "market", "ჩვენს შესახებ", True),
+    "about.html": ("about", "market", "ჩვენ შესახებ", True),
     "contact.html": ("contact", "market", "კონტაქტი", True),
     "compare.html": ("compare", "market", "შედარება", False),
     "favorites.html": ("favorites", "market", "რჩეულები", False),

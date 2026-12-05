@@ -9,8 +9,10 @@
 
   function notFound() {
     $("crumb").textContent = "ლოტი ვერ მოიძებნა";
-    $("gal").innerHTML = "";
-    $("bid").innerHTML = '<h1>ლოტი ვერ მოიძებნა</h1><p class="muted" style="margin-top:10px">შესაძლოა აუქციონი დასრულდა.</p><a class="btn btn--ink btn--block" href="index.html#lots">ყველა ლოტი</a>';
+    /* One full-width box like the car page (6 Dec); the box sat alone in the right column before. */
+    var g = document.querySelector(".lgrid"); g.style.display = "block"; g.style.margin = "24px 0 var(--sec)";
+    g.innerHTML = '<div class="empty"><h1 class="h2" style="font-weight:400">ლოტი ვერ მოიძებნა</h1><p>შესაძლოა აუქციონი დასრულდა.</p><a class="btn btn--ink" href="index.html#lots">ყველა ლოტი</a></div>';
+    var r = document.createElement("meta"); r.name = "robots"; r.content = "noindex"; document.head.appendChild(r);
   }
   function title(l) { return [l.year, l.brand, l.model].filter(Boolean).join(" "); }
   function phase(l) {

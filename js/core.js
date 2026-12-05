@@ -23,7 +23,7 @@
   /* ---------- i18n ---------- */
   var DICT = {
     ka: {
-      nav_cars: "მანქანები", nav_transit: "გზაში", nav_auction: "აუქციონი", nav_sell: "გაყიდვა", nav_about: "ჩვენს შესახებ",
+      nav_cars: "მანქანები", nav_transit: "გზაში", nav_auction: "აუქციონი", nav_sell: "გაყიდვა", nav_about: "ჩვენ შესახებ",
       login: "შესვლა", favorites: "რჩეულები", menu: "მენიუ", close: "დახურვა", skip: "მთავარ შინაარსზე გადასვლა",
       help: "დახმარება", call: "დარეკვა", call_sub: "ორშ–შაბ 10:00–19:00", wa_sub: "მოგვწერეთ ნებისმიერ დროს", map: "რუკაზე ნახვა", map_sub: "მარკეტის მისამართი",
       gel: "₾", usd: "$", km: "კმ", l: "ლ", hp: "ც.ძ.",
@@ -172,13 +172,24 @@
       body: JSON.stringify(body || {})
     }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
   }
+  /* One spelling per name (6 Dec): dealers type "Bmw", "MODEL 3", "CROSSTREK SPORT", so the same make looked
+     different card to card. Short codes and words with digits (RAV4, CX-30, GLE, XLE) stay as typed. */
+  var UPPER_MAKES = { bmw: "BMW", gmc: "GMC", byd: "BYD", mg: "MG", mini: "MINI" };
+  function tidyWord(w) { return /^[A-Z]{4,}$/.test(w) ? w.charAt(0) + w.slice(1).toLowerCase() : w; }
+  function tidy(row) {
+    if (!row) return row;
+    if (row.brand) { var b = String(row.brand).trim(); row.brand = UPPER_MAKES[b.toLowerCase()] || b.split(/(\s|-)/).map(tidyWord).join(""); }
+    if (row.model) row.model = String(row.model).trim().split(/(\s|-)/).map(tidyWord).join("");
+    return row;
+  }
+  function tidyAll(rows) { (rows || []).forEach(tidy); return rows; }
   var carsPromise = null;
   function loadCars() {
     if (carsPromise) return carsPromise;
     try {
       var cached = JSON.parse(sessionStorage.getItem("gm-cars-cache") || "null");
       if (cached && Date.now() - cached.at < 5 * 60 * 1000 && Array.isArray(cached.data)) {
-        carsPromise = Promise.resolve(cached.data);
+        carsPromise = Promise.resolve(tidyAll(cached.data));
         return carsPromise;
       }
     } catch (e) {}
@@ -187,18 +198,18 @@
       "&or=(status.eq.active,status.eq.reserved,and(status.eq.sold,sold_at.not.is.null))&order=created_at.desc")
       .then(function (data) {
         try { sessionStorage.setItem("gm-cars-cache", JSON.stringify({ at: Date.now(), data: data })); } catch (e) {}
-        return data;
+        return tidyAll(data);
       })
       .catch(function (err) { carsPromise = null; throw err; });
     return carsPromise;
   }
   function loadCar(id) {
     return rest("gm_public_cars?select=*&id=eq." + encodeURIComponent(id) + "&is_archived=eq.false&publish_market=eq.true&limit=1")
-      .then(function (rows) { return rows && rows[0] ? rows[0] : null; });
+      .then(function (rows) { return rows && rows[0] ? tidy(rows[0]) : null; });
   }
   var lotsPromise = null;
   function loadLots() {
-    if (!lotsPromise) lotsPromise = rpc("auction_public_lots").catch(function () { return []; });
+    if (!lotsPromise) lotsPromise = rpc("auction_public_lots").then(tidyAll).catch(function () { return []; });
     return lotsPromise;
   }
 

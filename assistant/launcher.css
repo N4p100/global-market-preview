@@ -122,7 +122,7 @@
 .gma-tease-f { display: flex; gap: 6px; }
 .gma-tease-f input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border: 1px solid var(--line); border-radius: 21px; background: var(--sf, #f3f3f4); color: var(--ink); font: inherit; font-size: 14px; }
 .gma-tease-f input:focus { outline: none; border-color: var(--ink); background: var(--bg); }
-.gma-tease-f button { height: 42px; padding: 0 18px; border: 0; border-radius: 21px; background: var(--red); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.gma-tease-f button { height: 42px; padding: 0 18px; border: 0; border-radius: 21px; background: var(--pri, #d4102b); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .gma-tease-f button:hover { background: var(--red-h, #b80d24); }
 
 /* Phone: a card above the tab bar, pointing at the agent tab in its middle */

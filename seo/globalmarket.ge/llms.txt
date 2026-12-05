@@ -11,6 +11,6 @@ Language of the site: Georgian.
 - [ავტომობილები ლიზინგით · 20%-იანი შენატანით · Global Market](https://globalmarket.ge/leasing)
 - [გაყიდე მანქანა · ავტომობილის გაყიდვა Global Market-ზე](https://globalmarket.ge/sell)
 - [გაყიდული ავტომობილები · Global Market](https://globalmarket.ge/sold)
-- [ჩვენს შესახებ · Global Market](https://globalmarket.ge/about)
+- [ჩვენ შესახებ · Global Market](https://globalmarket.ge/about)
 - [კონტაქტი · Global Market, თბილისი](https://globalmarket.ge/contact)
 - [Global ასისტენტი · მანქანის ძებნა](https://globalmarket.ge/assistant)

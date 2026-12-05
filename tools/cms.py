@@ -43,7 +43,7 @@ PAGES = {
     "car": (["car.html"], "ავტომობილის გვერდი"),
     "favorites": (["favorites.html"], "რჩეულები"),
     "compare": (["compare.html"], "შედარება"),
-    "about": (["about.html"], "ჩვენს შესახებ"),
+    "about": (["about.html"], "ჩვენ შესახებ"),
     "contact": (["contact.html"], "კონტაქტი"),
     "sell": (["sell.html"], "ავტომობილის გაყიდვა"),
     "leasing": (["leasing.html"], "ლიზინგი"),

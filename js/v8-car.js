@@ -16,12 +16,20 @@
     if (c.availability === "სერვისშია") return "სერვისშია";
     return G.isRestore(c) ? "აღსადგენი · " + (G.tv(c.location) || "საქართველო") : "გაყიდვაშია · " + (c.location === "საქართველო" || !c.location ? "საქართველოში" : G.tv(c.location));
   }
+  /* A sold or removed car (6 Dec): no empty gallery or stray controls, one clear box with the next step,
+     and search engines told not to keep the page. */
   function notFound() {
+    document.title = "ავტომობილი ვერ მოიძებნა · Global Market";
     $("title").textContent = "ავტომობილი ვერ მოიძებნა";
-    $("meta").textContent = "შესაძლოა განცხადება გაიყიდა ან წაიშალა.";
-    $("stripRow").innerHTML = "";
-    $("left").innerHTML = '<a class="btn btn--ink" href="cars.html">ყველა ავტომობილი</a>';
-    $("tabs").hidden = true;
+    $("meta").hidden = true;
+    $("crumb").textContent = "ვერ მოიძებნა";
+    document.querySelector(".strip").style.display = "none";
+    document.querySelector('[data-c-sec="s1"]').style.paddingTop = "calc(var(--head) + 28px)";
+    $("tabs").style.display = "none";
+    $("side").hidden = true;
+    var g = document.querySelector(".dgrid"); g.style.display = "block"; g.style.marginBottom = "var(--sec)";
+    $("left").innerHTML = '<div class="empty"><h3>შესაძლოა განცხადება გაიყიდა ან წაიშალა</h3><p>მსგავსი ავტომობილები კატალოგშია.</p><a class="btn btn--ink" href="cars.html">ყველა ავტომობილი</a><a class="btn btn--line" href="sold.html">გაყიდული ავტომობილები</a></div>';
+    var r = document.createElement("meta"); r.name = "robots"; r.content = "noindex"; document.head.appendChild(r);
   }
 
   function strip(shots, title) {

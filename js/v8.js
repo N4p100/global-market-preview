@@ -91,7 +91,7 @@
       '<div class="card__tag"><span class="tag tag--ink">ლოტი ' + esc(l.id) + '</span><span class="tag">' + esc(G.tbilisiTime(l.turn_at || l.starts_at)) + "</span></div></div>" +
       '<div class="card__b"><span class="card__loc">' + esc(wd(l.session_at || l.starts_at) + ", " + G.tbilisiDate(l.session_at || l.starts_at)) + "</span>" +
       '<h3 class="card__t"><a href="' + lotHref(l) + '">' + esc(title) + "</a></h3>" +
-      '<p class="card__s">' + esc([mk, car ? G.tv(car.fuel) : "", car ? eng(car) : "", l.vin_tail ? "VIN …" + l.vin_tail : ""].filter(Boolean).join(" · ")) + "</p>" +
+      '<p class="card__s">' + esc([mk, car ? G.tv(car.fuel) : "", car ? eng(car) : ""].filter(Boolean).join(" · ")) + (l.vin_tail ? (mk || car ? " · " : "") + '<span style="white-space:nowrap">VIN …' + esc(l.vin_tail) + "</span>" : "") + "</p>" +
       '<div class="card__p num"><b>' + usdC(l.current_cents || l.starting_cents) + "</b><span>" + (l.current_cents ? "მიმდინარე ფასი" : "საწყისი ფასი") + (l.buy_now_cents ? "<br>ახლავე ყიდვა " + usdC(l.buy_now_cents) : "") + "</span></div></div></article>";
   }
   function skel(n) { var s = ""; for (var i = 0; i < n; i++) s += '<div class="card card--skel" aria-hidden="true"><div class="card__img"></div><div class="line skel" style="width:40%"></div><div class="line skel" style="width:75%"></div><div class="line skel" style="width:55%"></div></div>'; return s; }

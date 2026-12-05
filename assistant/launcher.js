@@ -15,9 +15,12 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var markSvg = function (cls) { return '<svg class="' + cls + '" viewBox="806.4 445.5 429.3 189" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + MARK + '"/></svg>'; };
   // The assistant's own mark (5 Dec 2026): the Global car inside four focus corners, the way a camera locks onto
-  // what it has found. The corners take the accent colour (CSS .lk-br), the car takes currentColor.
-  var LOCK = "M17 39V28H28M83 39V28H72M17 61V72H28M83 61V72H72";
-  var lockSvg = function (cls) { return '<svg class="' + cls + '" viewBox="0 0 100 100" aria-hidden="true"><path class="lk-br" d="' + LOCK + '" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(49 50.5) scale(.1351) translate(-1021 -540)"><path fill="currentColor" fill-rule="evenodd" d="' + MARK + '"/></g></svg>'; };
+  // what it has found.
+  var BUBBLE = "M52 6a42 42 0 1 1-22.7 77.3L9.5 91.5a1.6 1.6 0 0 1-2-2l6.8-17.7A42 42 0 0 1 52 6z";
+  // The assistant's mark (5 Dec 2026): a speech bubble in Global red with the Global car, the same mark the
+  // assistant shows inside. Replaces the car in camera corners.
+  var markN = 0;
+  var lockSvg = function (cls) { var id = "gmab" + (++markN); return '<svg class="gma-bubble ' + cls + '" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="20" y1="8" x2="80" y2="94" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EC1C35"/><stop offset="1" stop-color="#B70B22"/></linearGradient><clipPath id="' + id + 'c"><path d="' + BUBBLE + '"/></clipPath></defs><path d="' + BUBBLE + '" fill="url(#' + id + ')"/><g clip-path="url(#' + id + 'c)"><g class="gma-car" transform="translate(82 15) scale(.36) translate(-1236 -445)"><path fill="#fff" fill-rule="evenodd" d="' + MARK + '"/></g></g></svg>'; };
   var expandSvg = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
   var BASE = window.GM_BASE || window.V8_BASE || "";
   var xSvg = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';

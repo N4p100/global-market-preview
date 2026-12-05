@@ -132,3 +132,13 @@
   .gma-tease-f input { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .gma-tease { transition: none; } }
+
+/* The assistant's mark (5 Dec 2026): the red speech bubble itself is the button, no dark disc around it;
+   the disc returns only behind the close cross while the panel is open. */
+.gma-btn { width: 56px; height: 56px; background: transparent; box-shadow: none; }
+[data-theme="dark"] .gma-btn { background: transparent; box-shadow: none; }
+.gma-face { border-radius: 0; overflow: visible; }
+.gma-mark { width: 56px; height: 56px; filter: drop-shadow(0 6px 12px rgba(183, 11, 34, .35)) drop-shadow(0 1px 2px rgba(14, 14, 16, .25)); }
+.gma-sweep { display: none; }
+.gma[data-state="open"] .gma-btn { background: #0e0e10; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 8px 20px -8px rgba(14, 14, 16, .55); }
+.gma-tease-disc { background: transparent; }

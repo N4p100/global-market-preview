@@ -424,3 +424,15 @@
 
 /* The tab bar is a phone control: never show it (unstyled) under the desktop footer. */
 @media (min-width: 761px) { .tabbar { display: none !important; } }
+
+/* Global AI tab (5 Dec 2026): the assistant's red speech bubble, no disc behind it. */
+@media (max-width: 760px) {
+  .tabbar .tab-agent .tab-disc, .tabbar .tab-agent[aria-current="page"] .tab-disc { width: 36px; height: 32px; background: transparent; border-radius: 0; }
+  .tabbar .tab-agent svg.mk-bubble { width: 32px; height: 32px; filter: drop-shadow(0 3px 6px rgba(183, 11, 34, .3)); }
+}
+/* Global AI leads the phone menu (5 Dec 2026). */
+.msh-row.msh-ai { gap: 12px; padding: 12px; margin-bottom: 6px; border-radius: 14px; background: color-mix(in srgb, #d4102b 8%, transparent); }
+.msh-row .msh-ai-mk { width: 34px; height: 34px; fill: #d4102b; color: #d4102b; flex: none; }
+.msh-ai span { flex: 1; display: grid; gap: 2px; text-align: left; }
+.msh-ai b { font-size: 16px; font-weight: 700; }
+.msh-ai small { font-size: 13px; font-weight: 400; line-height: 1.35; opacity: .7; }

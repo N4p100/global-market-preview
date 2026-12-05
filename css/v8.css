@@ -791,3 +791,17 @@ html:not(.gm-editing) [data-c-hide] { display: none !important; }
   .ahero__acts .btn { flex: 1 1 0; justify-content: center; padding-inline: 14px; }
 }
 @media (max-width: 860px) { .tiles.a-cats .tile { aspect-ratio: 16 / 11; } }
+
+/* Global AI as a place of its own (5 Dec 2026): fourth item in the switch, first entry in the menu. */
+.switch__ai { display: inline-flex; align-items: center; gap: 5px; }
+.ai-dot { width: 11px; height: 11px; fill: var(--red); flex: none; }
+.switch__ai[aria-current] .ai-dot { fill: currentColor; }
+.head.is-solid .switch__ai[aria-current] .ai-dot { fill: #fff; }
+.menu__nav a.menu__ai { min-height: 64px; gap: 12px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--red) 8%, transparent); opacity: 0; transform: translateY(8px); transition: opacity .4s var(--ease), transform .45s var(--ease), background .2s; }
+.menu.is-open .menu__nav a.menu__ai { opacity: 1; transform: none; }
+.menu__nav a.menu__ai:hover { background: color-mix(in srgb, var(--red) 13%, transparent); }
+.menu__ai-mk { width: 34px; height: 34px; fill: var(--red); flex: none; }
+.menu__nav a.menu__ai span { display: grid; gap: 2px; }
+.menu__nav a.menu__ai b { font-size: 16px; font-weight: 700; }
+.menu__nav a.menu__ai small { background: none; padding: 0; border-radius: 0; font-size: 13px; font-weight: 400; line-height: 1.35; color: var(--mute); }
+@media (prefers-reduced-motion: reduce) { .menu__nav a.menu__ai { transition: none; opacity: 1; transform: none; } }

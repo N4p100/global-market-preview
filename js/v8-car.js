@@ -83,12 +83,12 @@
     var price = G.priceUsd(c) || G.priceGel(c) || "ფასი შეთანხმებით";
     $("tPrice").textContent = price;
     var hp = c.engine_hp ? c.engine_hp + " ც.ძ." : "";
-    var figs = [[V.km(c) || "—", "გარბენი"], [c.year || "—", "წელი"], [[V.eng(c), hp].filter(Boolean).join(" · ") || G.tv(c.transmission) || "—", hp ? "ძრავი და სიმძლავრე" : "ძრავი"], [[G.tv(c.fuel), G.tv(c.drive)].filter(Boolean).join(" · ") || "—", "საწვავი და ამძრავი"]];
+    var figs = [[V.km(c) || "—", "გარბენი"], [c.year || "—", "წელი"], [[V.eng(c), hp].filter(Boolean).join(" · ") || G.tv(c.transmission) || "—", hp ? "ძრავი და სიმძლავრე" : "ძრავი"], [[G.tv(c.fuel), G.tv(c.drive)].filter(Boolean).join(" · ") || "—", "საწვავი და წამყვანი"]];
     $("overview").innerHTML = figs.map(function (f) { return '<div class="rv"><b class="num">' + esc(f[0]) + "</b><span>" + f[1] + "</span></div>"; }).join("");
 
     var vs = c.vin_spec || {};
     var rows = [["წელი", c.year], ["გარბენი", G.num(c.mileage) != null ? G.n(c.mileage) + " კმ" + (G.num(c.mileage_mi) != null ? " · " + G.n(c.mileage_mi) + " მილი" : "") : ""], ["ძრავი", V.eng(c)], ["სიმძლავრე", hp],
-      ["საწვავი", G.tv(c.fuel)], ["გადაცემათა კოლოფი", G.tv(c.transmission)], ["ამძრავი", G.tv(c.drive)], ["ძარა", G.tv(c.body_type)], ["ფერი", G.tv(c.color)], ["კომპლექტაცია", vs.trim],
+      ["საწვავი", G.tv(c.fuel)], ["გადაცემათა კოლოფი", G.tv(c.transmission)], ["წამყვანი თვლები", G.tv(c.drive)], ["ძარა", G.tv(c.body_type)], ["ფერი", G.tv(c.color)], ["კომპლექტაცია", vs.trim],
       ["კარები", c.doors], ["ადგილები", c.seats], ["ცილინდრები", c.cylinders], ["განბაჟება", G.tv(c.customs)], ["მდებარეობა", G.tv(c.location)], ["ფარები", vs.headlights], ["ძრავის მოდელი", vs.engine_model],
       ["წონა", vs.curb_weight_kg ? G.n(vs.curb_weight_kg) + " კგ" : ""], ["ქარხანა", [vs.plant_city, vs.plant_country].filter(Boolean).join(", ").toLowerCase().replace(/(^|[\s,(])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/\(Usa\)/, "(USA)")],
       ["VIN", c.vin ? esc(c.vin) + '<button class="copy" type="button" id="vinCopy" aria-label="VIN-ის კოპირება">' + I.copy + "</button>" : ""], ["ID", c.id]]

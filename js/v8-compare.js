@@ -17,7 +17,7 @@
     ["სიმძლავრე", function (c) { return c.engine_hp ? c.engine_hp + " ც.ძ." : ""; }],
     ["საწვავი", function (c) { return G.tv(c.fuel); }],
     ["გადაცემათა კოლოფი", function (c) { return G.tv(c.transmission); }],
-    ["ამძრავი", function (c) { return G.tv(c.drive); }],
+    ["წამყვანი თვლები", function (c) { return G.tv(c.drive); }],
     ["ძარა", function (c) { return G.tv(c.body_type); }],
     ["ფერი", function (c) { return G.tv(c.color); }],
     ["განბაჟება", function (c) { return G.tv(c.customs); }],

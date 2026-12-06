@@ -69,7 +69,7 @@
   function facts(l, car) {
     var c = car || {}, vs = c.vin_spec || {};
     var rows = [["წელი", l.year], ["გარბენი", G.num(l.mileage_km) != null ? G.n(l.mileage_km) + " კმ" : V.km(c)], ["ძრავი", V.eng(c)], ["სიმძლავრე", c.engine_hp ? c.engine_hp + " ც.ძ." : ""], ["საწვავი", G.tv(c.fuel)], ["გადაცემათა კოლოფი", G.tv(c.transmission)],
-      ["ამძრავი", G.tv(c.drive)], ["ძარა", G.tv(c.body_type)], ["ფერი", G.tv(c.color)], ["კომპლექტაცია", vs.trim], ["განბაჟება", G.tv(c.customs)], ["მდებარეობა", G.tv(c.location)], ["VIN", c.vin || (l.vin_tail ? "…" + l.vin_tail : "")]]
+      ["წამყვანი თვლები", G.tv(c.drive)], ["ძარა", G.tv(c.body_type)], ["ფერი", G.tv(c.color)], ["კომპლექტაცია", vs.trim], ["განბაჟება", G.tv(c.customs)], ["მდებარეობა", G.tv(c.location)], ["VIN", c.vin || (l.vin_tail ? "…" + l.vin_tail : "")]]
       .filter(function (r) { return r[1] != null && String(r[1]).trim() !== ""; });
     var bids = (l.bids || []).slice().sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
     var prices = '<dl class="specs" style="grid-template-columns:1fr"><div><dt>საწყისი ფასი</dt><dd class="num">' + V.usdC(l.starting_cents) + "</dd></div>" + (l.current_cents ? '<div><dt>მიმდინარე ფასი</dt><dd class="num">' + V.usdC(l.current_cents) + "</dd></div>" : "") + '<div><dt>შემდეგი ბიდი</dt><dd class="num">' + V.usdC(l.next_cents) + '</dd></div><div><dt>ბიჯი</dt><dd class="num">' + V.usdC(l.step_cents) + "</dd></div><div><dt>დეპოზიტი</dt><dd>500 ₾</dd></div>" + (l.buy_now_cents ? '<div><dt>ახლავე ყიდვა</dt><dd class="num">' + V.usdC(l.buy_now_cents) + (l.buy_now_until ? " · " + esc(V.when(l.buy_now_until)) + "-მდე" : "") + "</dd></div>" : "") + "</dl>";

@@ -202,23 +202,37 @@
     document.addEventListener("gm:fav", function () { var el = document.querySelector('[data-mcount="fav"]'); if (el) el.textContent = G.favIds().length || ""; });
     G.renderCmpBar();
     reveal();
-    // live counts in the menu and quick searches in the search panel
-    G.loadCars().then(function (cars) {
-      var live = cars.filter(function (c) { return !G.isSold(c); });
-      cars.forEach(function (c) { G.carIndex[String(c.id)] = c; });
-      G.renderCmpBar();
-      var set = function (k, v) { var el = document.querySelector('[data-mcount="' + k + '"]'); if (el) el.textContent = v || ""; };
-      set("cars", live.length); set("transit", live.filter(G.isTransit).length); set("restore", live.filter(G.isRestore).length); set("fav", G.favIds().length);
-      var n = document.querySelector("[data-find-n]"); if (n) n.textContent = "· " + live.length + " ავტომობილი";
-      var brands = {}; live.forEach(function (c) { if (c.brand) brands[c.brand] = (brands[c.brand] || 0) + 1; });
-      var top = Object.keys(brands).sort(function (a, b) { return brands[b] - brands[a]; }).slice(0, 10);
-      var s = document.getElementById("findSugg");
-      if (s) s.innerHTML = top.map(function (b) { return '<a class="chip" href="' + BASE + "cars.html?brand=" + encodeURIComponent(b) + '">' + esc(b) + " <small>" + brands[b] + "</small></a>"; }).join("");
-    }).catch(function () {});
-    G.loadLots().then(function (lots) {
-      var up = liveLots(lots);
-      var el = document.querySelector('[data-mcount="lots"]'); if (el) el.textContent = up.length ? up.length + " ლოტი" : "";
-    });
+    // Live counts in the menu and quick searches in the search panel. The car list is 245 cars with their
+    // photos (~90 KB over the wire), so a page that shows no cars (contact, about, glob.ge) reads it only
+    // when the menu or search opens, or when a comparison bar is saved; car pages share the one read.
+    var carsCounted = false, lotsCounted = false;
+    function countCars() {
+      if (carsCounted) return; carsCounted = true;
+      G.loadCars().then(function (cars) {
+        var live = cars.filter(function (c) { return !G.isSold(c); });
+        cars.forEach(function (c) { G.carIndex[String(c.id)] = c; });
+        G.renderCmpBar();
+        var set = function (k, v) { var el = document.querySelector('[data-mcount="' + k + '"]'); if (el) el.textContent = v || ""; };
+        set("cars", live.length); set("transit", live.filter(G.isTransit).length); set("restore", live.filter(G.isRestore).length); set("fav", G.favIds().length);
+        var n = document.querySelector("[data-find-n]"); if (n) n.textContent = "· " + live.length + " ავტომობილი";
+        var brands = {}; live.forEach(function (c) { if (c.brand) brands[c.brand] = (brands[c.brand] || 0) + 1; });
+        var top = Object.keys(brands).sort(function (a, b) { return brands[b] - brands[a]; }).slice(0, 10);
+        var s = document.getElementById("findSugg");
+        if (s) s.innerHTML = top.map(function (b) { return '<a class="chip" href="' + BASE + "cars.html?brand=" + encodeURIComponent(b) + '">' + esc(b) + " <small>" + brands[b] + "</small></a>"; }).join("");
+      }).catch(function () { carsCounted = false; });
+    }
+    function countLots() {
+      if (lotsCounted) return; lotsCounted = true;
+      G.loadLots().then(function (lots) {
+        var up = liveLots(lots);
+        var el = document.querySelector('[data-mcount="lots"]'); if (el) el.textContent = up.length ? up.length + " ლოტი" : "";
+      });
+    }
+    function counts() { countCars(); countLots(); }
+    [].forEach.call(document.querySelectorAll("[data-menu], [data-find]"), function (b) { b.addEventListener("pointerdown", counts, { passive: true }); b.addEventListener("click", counts); });
+    if (G.cmpIds().length) countCars();
+    // The page's own script runs right after this and may read the cars or lots anyway: count from that read.
+    setTimeout(function () { if (G.carsStarted && G.carsStarted()) countCars(); if (G.lotsStarted && G.lotsStarted()) countLots(); }, 0);
     themeToggle();
     return { menu: menu, find: find };
   }

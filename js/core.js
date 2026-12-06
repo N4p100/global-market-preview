@@ -126,11 +126,23 @@
     var list = Array.isArray(c.photos) && c.photos.length ? c.photos : (c.image_url ? [c.image_url] : []);
     return list.filter(Boolean).map(function (u) { return String(u).trim(); });
   }
+  // Uploads through the sell form are signed links, and globalmarket.ge keeps some photos as plain files:
+  // neither has a resizer, and the originals reach 7.5 MB (a phone opening the Market home took 19 MB).
+  // The assistant's server makes the small copy once; if it cannot be reached, the original shows (below).
+  var PHOTO_HOST = "https://finder-production-48b14990.up.railway.app";
   function thumb(url, w) {
     if (!url) return "";
-    var m = String(url).match(/^(https:\/\/[^/]+\.supabase\.co)\/storage\/v1\/object\/public\/(.+)$/);
-    return m ? m[1] + "/storage/v1/render/image/public/" + m[2] + "?width=" + (w || 640) + "&quality=72&resize=contain" : url;
+    url = String(url);
+    var m = url.match(/^(https:\/\/[^/]+\.supabase\.co)\/storage\/v1\/object\/public\/(.+)$/);
+    if (m) return m[1] + "/storage/v1/render/image/public/" + m[2] + "?width=" + (w || 640) + "&quality=72&resize=contain";
+    if (/^https:\/\/[^/]+\.supabase\.co\/storage\/v1\/object\/sign\/|^https:\/\/(www\.)?globalmarket\.ge\/assets\/cars\//.test(url)) return PHOTO_HOST + "/api/site-photo?w=" + (w || 640) + "&u=" + encodeURIComponent(url);
+    return url;
   }
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== "IMG" || String(t.src).indexOf(PHOTO_HOST + "/api/site-photo") !== 0) return;
+    try { var u = new URL(t.src).searchParams.get("u"); if (u) t.src = u; } catch (x) {}
+  }, true);
   function dateLong(iso) {
     if (!iso) return "";
     var d = new Date(iso);
@@ -528,7 +540,7 @@
     n: n, num: num, esc: esc, title: title, priceGel: priceGel, priceUsd: priceUsd, lease: lease, leaseDaily: leaseDaily,
     photos: photos, thumb: thumb, dateLong: dateLong, dateShort: dateShort, tbilisiTime: tbilisiTime, tbilisiDate: tbilisiDate,
     isSold: isSold, isReserved: isReserved, isTransit: isTransit, isRestore: isRestore, isVip: isVip, hasWarranty: hasWarranty,
-    rest: rest, rpc: rpc, loadCars: loadCars, loadCar: loadCar, loadLots: loadLots, indexLots: indexLots, lotFor: lotFor,
+    rest: rest, rpc: rpc, loadCars: loadCars, carsStarted: function () { return !!carsPromise; }, lotsStarted: function () { return !!lotsPromise; }, loadCar: loadCar, loadLots: loadLots, indexLots: indexLots, lotFor: lotFor,
     isFav: isFav, toggleFav: toggleFav, favIds: favIds, syncFavUI: syncFavUI, cmpIds: cmpIds, toggleCmp: toggleCmp, renderCmpBar: renderCmpBar,
     reveal: reveal, countUp: countUp, marketClock: marketClock, auctionClock: auctionClock, tbilisiNow: tbilisiNow, watchHeader: watchHeader, card: card, skeletons: skeletons, loadCutouts: loadCutouts, cutout: cutout, cutScore: cutScore, carHref: carHref, toast: toast, ICON: ICON, initChrome: initChrome, carIndex: carIndex
   };

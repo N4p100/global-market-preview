@@ -39,7 +39,8 @@
   "button4_link": "glob/call.html",
   "button4": "მოითხოვე ზარი",
   "photo2": {
-    "src": "/assets/glob/terminal.jpg"
+    "src": "/assets/glob/terminal.jpg",
+    "phone": "/assets/glob/terminal-t.jpg"
   },
   "heading3": "სამი უმსხვილესი იმპორტიორიდან ერთ-ერთი",
   "figures": [
@@ -117,7 +118,8 @@
     {
       "link": "index.html",
       "photo": {
-        "src": "/assets/v8/hero-etron.jpg"
+        "src": "/assets/v8/hero-etron.jpg",
+        "phone": "/assets/v8/hero-etron-t.jpg"
       },
       "name": "Global Market",
       "text": "ავტომობილები თბილისში და გზაში, ონლაინ აუქციონი"
@@ -125,14 +127,16 @@
     {
       "link": "https://globservice.ge/",
       "photo": {
-        "src": "/assets/glob/service.jpg"
+        "src": "/assets/glob/service.jpg",
+        "phone": "/assets/glob/service-t.jpg"
       },
       "name": "Global Auto Service",
       "text": "შეკეთება, ტექდათვალიერება, სამღებრო"
     },
     {
       "photo": {
-        "src": "/assets/glob/rental.jpg"
+        "src": "/assets/glob/rental.jpg",
+        "phone": "/assets/glob/rental-t.jpg"
       },
       "name": "Global Auto Rental",
       "text": "ავტომობილების ქირაობა",

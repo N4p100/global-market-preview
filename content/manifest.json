@@ -28,7 +28,8 @@
     "glob/partner.html": "glob-partner",
     "glob/about.html": "glob-about",
     "glob/career.html": "glob-career",
-    "glob/contact.html": "glob-contact"
+    "glob/contact.html": "glob-contact",
+    "glob/privacy.html": "glob-privacy"
   },
   "names": {
     "home": "მთავარი (Market)",
@@ -55,6 +56,7 @@
     "glob-about": "იმპორტი: ჩვენ შესახებ",
     "glob-career": "იმპორტი: კარიერა",
     "glob-contact": "იმპორტი: კონტაქტი და ოფისები",
+    "glob-privacy": "იმპორტი: კონფიდენციალურობის პოლიტიკა",
     "site": "საერთო: მენიუ, ფუტერი, კონტაქტი (Market)"
   },
   "labels": {

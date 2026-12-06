@@ -6,7 +6,8 @@
   "title": "ჩვენ შესახებ",
   "text": "Global Auto Import 2017 წლის ნოემბერში დაარსდა. ჩამოგვყავს ავტომობილები, მოტოციკლები და სპეცტექნიკა აშშ-ის 9 პორტიდან, ასევე ალიასკიდან, კანადიდან და ჰონოლულუდან.",
   "photo": {
-    "src": "/assets/glob/ship.jpg"
+    "src": "/assets/glob/ship.jpg",
+    "phone": "/assets/glob/ship-t.jpg"
   },
   "figures": [
     {

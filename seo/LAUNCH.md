@@ -2,6 +2,10 @@
 
 Everything inside the pages is done: titles, descriptions, canonical links, schema.org data (company, dealer, import service, auction, every car), sitemaps, robots and llms.txt. These steps can only be done on the real domains, by whoever runs them.
 
+## 0. Keep the working app pages
+
+globalmarket.ge today is an app, not only a catalogue. These live pages are **not** redesigned and must keep working exactly as they are, at the same addresses: `admin.html` (staff add and edit cars), `add-car.html` (sellers add a car), `my-cars.html` and sign-in, `my-invoices.html`, `exchange.html`, `exchange-offers.html`, `auctions.html` (live bidding), `myauto-check.html`. The new design only replaces the public pages (home, cars, car, sold, compare, favorites, leasing, sell, about, contact, auction info). Its "შესვლა" and "რეგისტრაცია" buttons already point at the existing account pages.
+
 ## 1. Serve the files
 
 - Each domain gets its own folder at its root: `seo/glob.ge/*` goes to glob.ge, `seo/globalmarket.ge/*` to globalmarket.ge, and `seo/globalauction.ge/*` to globalauction.ge (robots.txt, sitemap.xml, llms.txt).
@@ -17,7 +21,7 @@ Google has indexed the current site's addresses. Each old address needs a perman
 |---|---|
 | globalmarket.ge/popular | /cars |
 | globalmarket.ge/transit | /cars?loc=transit |
-| globalmarket.ge/add-car | /sell |
+| globalmarket.ge/add-car | stays (the live seller form; not redirected) |
 | globalmarket.ge/car?id=N | stays the same (served by car.html) |
 | glob.ge/en/… | glob.ge/ (there is no English version yet) |
 

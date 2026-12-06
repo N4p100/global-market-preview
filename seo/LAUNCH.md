@@ -24,8 +24,22 @@ Google has indexed the current site's addresses. Each old address needs a perman
 | globalmarket.ge/add-car | stays (the live seller form; not redirected) |
 | globalmarket.ge/car?id=N | stays the same (served by car.html) |
 | glob.ge/en/… | glob.ge/ (there is no English version yet) |
+| glob.ge/about-us/ | /about |
+| glob.ge/check-document/ | /documents |
+| glob.ge/container-tracking/ | /tracking |
+| glob.ge/customs-calculator/ | /customs |
+| glob.ge/transportation-calculator/ | /transport |
+| glob.ge/online-application/ | /call |
+| glob.ge/dealer-page/ | /partner |
+| glob.ge/privacy-policy/ | /privacy |
+| glob.ge/career/, /contact/ | /career, /contact (same page, no trailing slash) |
 
 Before launch, crawl the live sites once (Screaming Frog, or `site:globalmarket.ge` in Google) to find any addresses this table misses.
+
+## 2b. Tracking and form entries on glob.ge
+
+- The new glob.ge pages load glob.ge's own Google Tag Manager container (GTM-N23X67LZ), only when the address is glob.ge. Whoever runs the container must check its triggers: the old WordPress forms (Forminator) are gone. A sent form now pushes `form_submit` to the dataLayer, with the form's name in `form`.
+- Today the WordPress call form stores entries in WordPress. On the new pages every glob.ge form opens a ready email to info@glob.ge instead. Before WordPress is switched off, export the old form entries if anyone still needs them.
 
 ## 3. Let AI search in (globalmarket.ge)
 

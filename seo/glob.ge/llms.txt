@@ -16,3 +16,4 @@ Language of the site: Georgian.
 - [პარტნიორობა ავტოდილერებისთვის · Global Auto Import](https://glob.ge/partner)
 - [კარიერა · Global Auto Import](https://glob.ge/career)
 - [მოითხოვე ზარი · ავტომობილის ჩამოყვანა ამერიკიდან](https://glob.ge/call)
+- [კონფიდენციალურობის პოლიტიკა · Global Auto Import](https://glob.ge/privacy)

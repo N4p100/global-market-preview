@@ -44,6 +44,7 @@ PAGES = {
     "glob/partner.html": ("glob-partner", "import", "პარტნიორობა დილერებისთვის", True),
     "glob/career.html": ("glob-career", "import", "კარიერა", True),
     "glob/call.html": ("glob-call", "import", "მოითხოვე ზარი", True),
+    "glob/privacy.html": ("glob-privacy", "import", "კონფიდენციალურობის პოლიტიკა", True),
     "auction/index.html": ("auction", "auction", None, True),
     "auction/rules.html": ("rules", "auction", "აუქციონის წესები", True),
     "auction/lot.html": ("lot", "auction", "ლოტი", False),

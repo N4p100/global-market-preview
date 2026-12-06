@@ -62,6 +62,7 @@ PAGES = {
     "glob-about": (["glob/about.html", "pages/glob/about.html"], "იმპორტი: ჩვენ შესახებ"),
     "glob-career": (["glob/career.html", "pages/glob/career.html"], "იმპორტი: კარიერა"),
     "glob-contact": (["glob/contact.html", "pages/glob/contact.html"], "იმპორტი: კონტაქტი და ოფისები"),
+    "glob-privacy": (["glob/privacy.html", "pages/glob/privacy.html"], "იმპორტი: კონფიდენციალურობის პოლიტიკა"),
 }
 SHARED_LABEL = "საერთო: მენიუ, ფუტერი, კონტაქტი (Market)"
 

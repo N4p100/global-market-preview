@@ -31,6 +31,7 @@
         if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
         if (el.value.trim()) lines.push(el.dataset.label + ": " + el.value.trim());
       });
+      (window.dataLayer = window.dataLayer || []).push({ event: "form_submit", form: f.dataset.mail });
       location.href = "mailto:" + (f.dataset.to || "info@glob.ge") + "?subject=" + encodeURIComponent(f.dataset.mail) + "&body=" + encodeURIComponent(lines.join("\n"));
       var done = $(".form-done", f.parentNode); if (done) { done.hidden = false; }
     });

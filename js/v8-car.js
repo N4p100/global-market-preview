@@ -1,4 +1,4 @@
-/* GLOBAL v8: car page (car.html#ID, same URL as the live site). */
+/* GLOBAL v8: car page (car.html?id=ID; the live site serves it as /car?id=ID, and #ID still works). Links use ?id= so search engines see each car (they drop everything after #). */
 (function () {
   "use strict";
   var G = window.GM, V = window.V8, esc = G.esc, I = V.I;
@@ -71,7 +71,7 @@
   }
 
   function render(c, all) {
-    var title = name(c), url = "https://globalmarket.ge/car.html#" + c.id, hello = "მოგესალმებით. მაინტერესებს " + title + " (ID " + c.id + "). " + url;
+    var title = name(c), url = "https://globalmarket.ge/car?id=" + c.id, hello = "მოგესალმებით. მაინტერესებს " + title + " (ID " + c.id + "). " + url;
     document.title = title + " · Global Market";
     seoCar(c, title);
     $("crumb").textContent = title;

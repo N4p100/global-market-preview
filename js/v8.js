@@ -44,8 +44,8 @@
     var now = Date.now();
     return (lots || []).filter(function (l) { var c = aucCat(l.session_at || l.starts_at); return l && c && c.active && new Date(l.ends_at || l.starts_at).getTime() > now; });
   }
-  function carHref(c) { return BASE + "car.html#" + encodeURIComponent(c.id); }
-  function lotHref(l) { return BASE + "auction/lot.html#" + encodeURIComponent(l.id); }
+  function carHref(c) { return BASE + "car.html?id=" + encodeURIComponent(c.id); }
+  function lotHref(l) { return BASE + "auction/lot.html?id=" + encodeURIComponent(l.id); }
   function loc(c) {
     if (G.isSold(c)) return "გაყიდულია";
     if (G.isReserved(c)) return "დაჯავშნილია";

@@ -326,7 +326,7 @@
   function lotFor(c) { return lotByCar[String(c.id)] || null; }
 
   /* ---------- card ---------- */
-  function carHref(c) { return "car.html#" + encodeURIComponent(c.id); }
+  function carHref(c) { return "car.html?id=" + encodeURIComponent(c.id); }
   function card(c, opts) {
     opts = opts || {};
     carIndex[String(c.id)] = c;

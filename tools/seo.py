@@ -167,9 +167,10 @@ def launch_files():
                                          + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
         (out / "robots.txt").write_text(
             "# Search engines and AI search assistants are welcome: being quoted by ChatGPT, Claude, Perplexity and\n"
-            "# Google's AI answers brings buyers. Only private pages are closed.\nUser-agent: *\nAllow: /\n"
-            "Disallow: /favorites\nDisallow: /compare\n\n"
-            + "".join(f"User-agent: {bot}\nAllow: /\n\n" for bot in ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended"])
+            "# Google's AI answers brings buyers. Only private pages are closed. One group for every bot: a bot named in\n"
+            "# its own group ignores the * group, so separate groups would open the private pages to it.\n"
+            + "".join(f"User-agent: {bot}\n" for bot in ["*", "Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended"])
+            + "Allow: /\nDisallow: /favorites\nDisallow: /compare\n\n"
             + f"Sitemap: {base}sitemap.xml\n")
         pages = "\n".join(f"- [{re.search(r'<title[^>]*>(.*?)</title>', (ROOT / p).read_text(), re.S).group(1).strip()}]({url_for(p)})" for p, v in PAGES.items() if v[1] == area and v[3])
         about = {

@@ -77,7 +77,7 @@
       '<section class="dsec"><h2>ფასები</h2>' + prices + "</section>" +
       '<section class="dsec"><h2>ბიდები' + (bids.length ? " · " + bids.length : "") + "</h2>" + (bids.length ? '<ul class="bids num">' + bids.slice(0, 12).map(function (b) { return "<li><span>" + esc(b.alias || "მონაწილე") + "</span><b>" + V.usdC(b.amount_cents) + "</b><span>" + esc(G.tbilisiDate(b.at) + ", " + G.tbilisiTime(b.at)) + "</span></li>"; }).join("") + "</ul>" : '<p class="muted">ბიდი ჯერ არ არის. ბიდის დადება აუქციონის დაწყებამდეც შეიძლება.</p>') + "</section>" +
       '<section class="dsec"><h2>როგორ მიმდინარეობს ლოტი</h2><p style="max-width:66ch">ლოტი 1 წუთი გრძელდება. ბოლო წუთში ყოველი ახალი ბიდი დროს ისევ 1 წუთზე აბრუნებს, სანამ ბიდები არ შეწყდება. ბიჯი ამ ლოტზე: ' + V.usdC(l.step_cents) + ". გამარჯვებული იხდის 3 სამუშაო დღეში, 500 ₾ დეპოზიტი ფასში ითვლება.</p>" +
-      (car ? '<p style="margin-top:20px"><a class="link" href="../car.html#' + encodeURIComponent(car.id) + '">ავტომობილის ბარათი მარკეტზე' + I.go + "</a></p>" : "") + "</section>";
+      (car ? '<p style="margin-top:20px"><a class="link" href="../car.html?id=' + encodeURIComponent(car.id) + '">ავტომობილის ბარათი მარკეტზე' + I.go + "</a></p>" : "") + "</section>";
   }
 
   var CUR = null, CAR = null;

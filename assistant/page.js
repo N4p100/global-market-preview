@@ -11,6 +11,7 @@
   function src() {
     var here = new URLSearchParams(location.search);
     var q = new URLSearchParams({ layout: "page", lang: ka ? "ka" : "en", theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light" });
+    q.set("site", new URL("./", location.href).href); // the chat links answers to this site's pages
     ["s", "v", "q", "budget", "year", "go"].forEach(function (k) { if (here.get(k)) q.set(k, here.get(k)); });
     return ORIGIN + "/assistant?" + q.toString();
   }

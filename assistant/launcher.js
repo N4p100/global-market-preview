@@ -63,6 +63,8 @@
 
   function src(ctx) {
     var q = new URLSearchParams({ lang: ka ? "ka" : "en", theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light" });
+    // The chat links its answers to this site's pages (7 Dec 2026), so it needs to know where the site lives.
+    q.set("site", new URL(BASE || "./", location.href).href);
     if (ctx) { if (ctx.budget) q.set("budget", ctx.budget); if (ctx.year) q.set("year", ctx.year); if (ctx.q) q.set("q", ctx.q); q.set("go", "1"); }
     return ORIGIN.replace(/\/$/, "") + "/assistant?" + q.toString();
   }

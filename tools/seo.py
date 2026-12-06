@@ -1,4 +1,4 @@
-"""Search-engine and AI-search tags for every page (7 Dec 2026).
+"""Search-engine and AI-search tags for every page (6 Dec 2026).
 
   python3 tools/seo.py            titles from tools/seo_titles.json into content/, then `cms.py apply`,
                                    then the managed <head> block (canonical, Open Graph, JSON-LD) on every page,

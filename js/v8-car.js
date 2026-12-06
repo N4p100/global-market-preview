@@ -46,7 +46,7 @@
     row.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); row.querySelectorAll("img").forEach(function (im) { im.addEventListener("load", sync); }); sync();
   }
 
-  /* Search engines and AI search (7 Dec 2026): each car page names its own address and describes the car as
+  /* Search engines and AI search (6 Dec 2026): each car page names its own address and describes the car as
      schema.org Car with an Offer, the way Google shows price and availability. Address in the live site's form. */
   function seoCar(c, title) {
     var url = "https://globalmarket.ge/car?id=" + encodeURIComponent(c.id), usd = G.num(c.price_usd);

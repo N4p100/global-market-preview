@@ -42,7 +42,7 @@
   root.innerHTML =
     '<span class="gma-hint" aria-hidden="true"><span class="gma-hint-text"></span></span>' +
     '<button type="button" class="gma-btn" aria-expanded="false" aria-controls="gma-panel" aria-label="' + T.open + '">' +
-      '<span class="gma-face">' + lockSvg("gma-mark") + '<span class="gma-sweep"></span></span>' +
+      '<span class="gma-face">' + lockSvg("gma-mark") + '</span>' +
       '<span class="gma-x">' + xSvg + '</span>' +
     '</button>';
   var scrim = document.createElement("div"); scrim.className = "gma-scrim";

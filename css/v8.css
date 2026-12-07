@@ -589,8 +589,7 @@ body.has-mbar .cmpbar { bottom: 88px; }
 .bid .btn { margin-top: 12px; }
 .bid .btn + .btn { margin-top: 10px; }
 .live { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 99px; background: var(--pri); color: var(--on-pri); font-size: 13px; }
-.live i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .25; } }
+.live i { width: 7px; height: 7px; border-radius: 50%; background: #fff; }
 .bids { font-size: 14px; }
 .bids li { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .bids li span:last-child { color: var(--mute); min-width: 90px; text-align: right; }

@@ -55,7 +55,7 @@
       '<button type="button" class="gma-close" aria-label="' + T.close + '">' + xSvg + '</button></span></header>' +
     '<div class="gma-body"><div class="gma-wait" aria-hidden="true">' + markSvg("gma-wait-mark") + '<span>' + T.loading + '</span></div>' +
       '<div class="gma-signin"><b>' + T.signTitle + '</b><span>' + T.signBody + '</span><a class="gma-signin-btn" href="' + ORIGIN.replace(/\/$/, "") + '/assistant">' + T.signGo + '</a></div>' +
-      '<iframe class="gma-frame" title="' + T.title + '" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+      '<iframe class="gma-frame" title="' + T.title + '" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
   document.body.appendChild(scrim); document.body.appendChild(panel); document.body.appendChild(root);
   var btn = root.querySelector(".gma-btn"), hint = root.querySelector(".gma-hint"), hintText = root.querySelector(".gma-hint-text");
   hintText.textContent = T.hint; // the desktop label is always shown, so it must never be empty (5 Dec 2026)

@@ -150,3 +150,7 @@
 @media (max-width: 699px) {
   .gma-panel { top: calc(max(10px, env(safe-area-inset-top)) + 9vh); }
 }
+
+/* 10 Dec 2026: focus lands on the panel itself, never a ring; on a phone the pop-up is compact. */
+.gma-panel:focus { outline: none; }
+@media (max-width: 860px) { .gma-tease-p { display: none; } .gma-tease-t { margin-bottom: 10px; } }

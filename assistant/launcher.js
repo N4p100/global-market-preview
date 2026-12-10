@@ -47,7 +47,7 @@
     '</button>';
   var scrim = document.createElement("div"); scrim.className = "gma-scrim";
   var panel = document.createElement("section"); panel.className = "gma-panel"; panel.id = "gma-panel";
-  panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", T.title); panel.hidden = true;
+  panel.setAttribute("role", "dialog"); panel.tabIndex = -1; panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", T.title); panel.hidden = true;
   panel.innerHTML =
     '<header class="gma-head"><span class="gma-grab" aria-hidden="true"></span>' +
       '<span class="gma-brand"><b>' + T.title + '</b></span>' +
@@ -127,9 +127,13 @@
     else if (tries > 20) clearInterval(watch);
   }, 500);
 
-  // Warm the agent while the reader is still deciding.
-  (window.requestIdleCallback || function (f) { setTimeout(f, 2500); })(function () { warm(carContext()); });
-  btn.addEventListener("pointerenter", function () { warm(carContext()); }, { once: true });
+  // The agent loads when the reader reaches for it (10 Dec 2026): warming it on every page view cost a phone
+  // 600 KB of the chat app before anyone asked anything. Only the connection is opened early.
+  (window.requestIdleCallback || function (f) { setTimeout(f, 2500); })(function () {
+    var l = document.createElement("link"); l.rel = "preconnect"; l.href = ORIGIN.replace(/\/$/, ""); document.head.appendChild(l);
+  });
+  function reach(e) { var t = e.target; if (t && t.closest && t.closest(".gma-btn, .gma-hint, .gma-tease, .gma-inline, .tab-agent, [data-gma]")) warm(carContext()); }
+  ["pointerover", "pointerdown", "focusin"].forEach(function (type) { document.addEventListener(type, reach, { passive: true }); });
 
   // ── Open / close: a circle grows from the button into the panel, and folds back into it.
   var opener = null;
@@ -144,7 +148,8 @@
     document.documentElement.classList.add("gma-lock");
     panel.style.setProperty("--gma-from", origin());
     requestAnimationFrame(function () { requestAnimationFrame(function () { panel.classList.add("is-open"); scrim.classList.add("is-open"); }); });
-    setTimeout(function () { panel.querySelector(".gma-close").focus({ preventScroll: true }); }, reduce ? 0 : 420);
+    // Focus moves into the panel without drawing a ring on the close button (10 Dec 2026).
+    setTimeout(function () { panel.focus({ preventScroll: true }); }, reduce ? 0 : 420);
   }
   function close() {
     panel.style.setProperty("--gma-from", origin());
@@ -196,7 +201,7 @@
   var teaseShown = 0, teaseAt = 0;
   function tease(on) {
     if (on) {
-      if (teaseOff || teaseShown >= 2 || carContext() || /assistant\.html$/.test(location.pathname) || root.getAttribute("data-state") === "open" || document.documentElement.classList.contains("gma-lock")) return;
+      if (teaseOff || teaseShown >= 1 || carContext() || /assistant\.html$/.test(location.pathname) || root.getAttribute("data-state") === "open" || document.documentElement.classList.contains("gma-lock")) return;
       teaseShown += 1; teaseAt = scrollY; tbox.hidden = false; root.classList.add("has-tease");
       requestAnimationFrame(function () { requestAnimationFrame(function () { tbox.classList.add("is-on"); }); });
     } else if (!tbox.hidden) {
@@ -208,10 +213,13 @@
   tbox.querySelector(".gma-tease-x").addEventListener("click", function () { teaseOff = true; try { sessionStorage.setItem("gma-tease", "off"); } catch (e) {} tease(false); });
   tbox.querySelectorAll("[data-q]").forEach(function (b) { b.addEventListener("click", function () { ask(b.getAttribute("data-q")); }); });
   tbox.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); ask(this.q.value); });
-  setTimeout(function () { tease(true); }, 7000);
+  // Once a visit (10 Dec 2026: it came back halfway down the page). On a phone it waits until the hero is
+  // scrolled past, so it never covers the first screen.
+  var phone = matchMedia("(max-width: 860px)").matches, teaseTimeUp = false;
+  setTimeout(function () { teaseTimeUp = true; if (!phone || scrollY > innerHeight * .9) tease(true); }, 7000);
   addEventListener("scroll", function () {
     if (!tbox.hidden && Math.abs(scrollY - teaseAt) > 700 && document.activeElement !== tbox.querySelector("input")) tease(false);
-    else if (tbox.hidden && teaseShown === 1 && scrollY > (document.documentElement.scrollHeight - innerHeight) * .55) tease(true);
+    else if (tbox.hidden && !teaseShown && teaseTimeUp && phone && scrollY > innerHeight * .9) tease(true);
   }, { passive: true });
   window.GMA = { open: open, close: close };
   btn.addEventListener("click", function () { root.getAttribute("data-state") === "open" ? close() : open(); });

@@ -69,8 +69,8 @@
     var sub = [G.priceUsd(c) && G.priceGel(c) ? G.priceGel(c) : "", daily ? "ლიზინგით " + G.n(daily) + " ₾ დღეში" : ""].filter(Boolean).join("<br>");
     return '<article class="card' + (G.isSold(c) ? " is-sold" : "") + (o.cls ? " " + o.cls : "") + '">' +
       '<div class="card__img">' +
-        (p[0] ? '<img src="' + esc(G.thumb(p[0], 800)) + '" alt="' + esc(G.title(c)) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + esc(p[0]) + '\'">' : '<span class="noimg">ფოტო არ არის</span>') +
-        (p[1] ? '<img class="alt" src="' + esc(G.thumb(p[1], 800)) + '" alt="" loading="lazy" decoding="async">' : "") +
+        (p[0] ? '<img src="' + esc(G.thumb(p[0], 640)) + '" alt="' + esc(G.title(c)) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + esc(p[0]) + '\'">' : '<span class="noimg">ფოტო არ არის</span>') +
+        (p[1] ? '<img class="alt" data-src="' + esc(G.thumb(p[1], 640)) + '" alt="" loading="lazy" decoding="async">' : "") +
         (tags.length ? '<div class="card__tag">' + tags.join("") + "</div>" : "") +
       "</div>" +
       '<button class="fav" type="button" data-id="' + esc(c.id) + '" aria-pressed="' + G.isFav(c.id) + '" aria-label="რჩეულებში: ' + esc(G.title(c)) + '">' + I.heart + "</button>" +
@@ -86,8 +86,8 @@
     var p = lotPhotos(l, car), title = [l.year, l.brand, l.model].filter(Boolean).join(" ");
     var mk = G.num(l.mileage_km) != null ? G.n(l.mileage_km) + " კმ" : (car ? km(car) : "");
     return '<article class="card">' +
-      '<div class="card__img">' + (p[0] ? '<img src="' + esc(G.thumb(p[0], 800)) + '" alt="' + esc(title) + '" loading="lazy" decoding="async">' : '<span class="noimg">ფოტო არ არის</span>') +
-      (p[1] ? '<img class="alt" src="' + esc(G.thumb(p[1], 800)) + '" alt="" loading="lazy" decoding="async">' : "") +
+      '<div class="card__img">' + (p[0] ? '<img src="' + esc(G.thumb(p[0], 640)) + '" alt="' + esc(title) + '" loading="lazy" decoding="async">' : '<span class="noimg">ფოტო არ არის</span>') +
+      (p[1] ? '<img class="alt" data-src="' + esc(G.thumb(p[1], 640)) + '" alt="" loading="lazy" decoding="async">' : "") +
       '<div class="card__tag"><span class="tag tag--ink">ლოტი ' + esc(l.id) + '</span><span class="tag">' + esc(G.tbilisiTime(l.turn_at || l.starts_at)) + "</span></div></div>" +
       '<div class="card__b"><span class="card__loc">' + esc(wd(l.session_at || l.starts_at) + ", " + G.tbilisiDate(l.session_at || l.starts_at)) + "</span>" +
       '<h3 class="card__t"><a href="' + lotHref(l) + '">' + esc(title) + "</a></h3>" +

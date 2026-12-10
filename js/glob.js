@@ -244,7 +244,7 @@
       }
       var img = $("#tmImg");
       var c = live.filter(function (x) { return !G.isTransit(x) && !G.isRestore(x) && G.photos(x).length >= 4; }).sort(function (a, b) { return (G.num(b.price_usd) || 0) - (G.num(a.price_usd) || 0); })[0];
-      if (img && c) { img.src = G.thumb(G.photos(c)[0], 1200); img.alt = G.title(c); }
+      if (img && c) { img.src = G.thumb(G.photos(c)[0], innerWidth < 861 ? 800 : 1200); img.alt = G.title(c); }
     }).catch(function () {});
   })();
 })();

@@ -375,8 +375,8 @@
     var flagHtml = flags.map(function (f, i) { return '<span' + (i === 0 && (isSold(c) || isReserved(c)) ? ' class="is-dark"' : "") + ">" + esc(f) + "</span>"; }).join("");
     return '<article class="car' + (isSold(c) ? " is-sold" : "") + '">' +
       '<div class="car__img">' +
-        (ph[0] ? '<img class="main" src="' + esc(thumb(ph[0], 800)) + '" alt="' + esc(title(c)) + '" loading="lazy" decoding="async">' : "") +
-        (ph[1] ? '<img class="alt" src="' + esc(thumb(ph[1], 800)) + '" alt="" loading="lazy" decoding="async">' : "") +
+        (ph[0] ? '<img class="main" src="' + esc(thumb(ph[0], 640)) + '" alt="' + esc(title(c)) + '" loading="lazy" decoding="async">' : "") +
+        (ph[1] ? '<img class="alt" data-src="' + esc(thumb(ph[1], 640)) + '" alt="" loading="lazy" decoding="async">' : "") +
         (flags.length ? '<div class="car__flags">' + flagHtml + "</div>" : "") +
         (ph.length > 1 ? '<span class="car__count num">' + ICON.camera + ph.length + "</span>" : "") +
       "</div>" +
@@ -552,4 +552,15 @@
   try { on = on || sessionStorage.getItem("gm-edit") === "1"; } catch (e) {}
   if (!s || !on) return;
   var b = document.createElement("script"); b.src = new URL("edit-boot.js", s.src).href; document.head.appendChild(b);
+})();
+
+/* A card's second photo shows only on hover (10 Dec 2026): it is fetched then, not with the page, which halved
+   the car photos a phone downloads. */
+(function () {
+  if (!window.matchMedia || !matchMedia("(hover: hover)").matches) return;
+  document.addEventListener("pointerover", function (e) {
+    var card = e.target && e.target.closest && e.target.closest(".card, .gcar, a");
+    if (!card) return;
+    card.querySelectorAll("img.alt[data-src]").forEach(function (img) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); });
+  }, { passive: true });
 })();

@@ -50,7 +50,7 @@
   panel.setAttribute("role", "dialog"); panel.tabIndex = -1; panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", T.title); panel.hidden = true;
   panel.innerHTML =
     '<header class="gma-head"><span class="gma-grab" aria-hidden="true"></span>' +
-      '<span class="gma-brand"><b>' + T.title + '</b></span>' +
+      '<span class="gma-brand"><span class="gma-brand-av">' + lockSvg("") + '</span><span class="gma-brand-t"><b>' + T.title + '</b><small>' + (ka ? "Global Auto-ს ასისტენტი" : "Global Auto's assistant") + '</small></span></span>' +
       '<span class="gma-acts"><a class="gma-expand" href="' + BASE + 'assistant.html" aria-label="' + T.expand + '" title="' + T.expand + '">' + expandSvg + '<span>' + T.expandShort + '</span></a>' +
       '<button type="button" class="gma-close" aria-label="' + T.close + '">' + xSvg + '</button></span></header>' +
     '<div class="gma-body"><div class="gma-wait" aria-hidden="true">' + markSvg("gma-wait-mark") + '<span>' + T.loading + '</span></div>' +
@@ -83,7 +83,7 @@
   var agentUp = false, frameDead = false;
   function fullPage(ctx) { location.href = src(ctx) + "&back=" + encodeURIComponent(location.href.split("#")[0]); }
   addEventListener("message", function (e) { if (e.data && e.data.type === "gma-ready" && ORIGIN.indexOf(e.origin) === 0) { agentUp = true; frameDead = false; panel.classList.add("is-ready"); panel.classList.remove("needs-signin"); } });
-  frame.addEventListener("load", function () { setTimeout(function () { if (agentUp) return; frameDead = true; panel.classList.add("needs-signin"); if (root.getAttribute("data-state") === "open") fullPage(carContext()); }, 2500); });
+  frame.addEventListener("load", function () { setTimeout(function () { if (agentUp) return; frameDead = true; panel.classList.add("needs-signin"); if (root.getAttribute("data-state") === "open") fullPage(carContext()); }, 8000); }); // 8 s (10 Dec 2026): the chat now loads at the tap, and a slow phone needs longer than 2.5 s to start it
   document.addEventListener("visibilitychange", function () { if (!document.hidden && panel.classList.contains("needs-signin")) { loadedFor = ""; warm(carContext()); } });
 
   // ── Sit above the car page's price bar and the compare bar, whatever their height.

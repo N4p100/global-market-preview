@@ -233,6 +233,8 @@
     else if (tbox.hidden && !teaseShown && teaseTimeUp && phone && scrollY > innerHeight * .9) tease(true);
   }, { passive: true });
   window.GMA = { open: open, close: close };
+  // A link ending in #global-ai opens the chat on arrival (12 Dec 2026), for ads, messages and checks.
+  if (location.hash === "#global-ai") setTimeout(function () { open(); }, 300);
   btn.addEventListener("click", function () { root.getAttribute("data-state") === "open" ? close() : open(); });
   hint.addEventListener("click", open);
   panel.querySelector(".gma-close").addEventListener("click", close);
